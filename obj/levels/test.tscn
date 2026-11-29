@@ -56,6 +56,7 @@ tile_map_data = PackedByteArray("AADr////AAAAAAAAAADs////AAAFAAEAAADt////AAAEAAE
 tile_set = ExtResource("2_dasvw")
 
 [node name="Ground" type="StaticBody2D" parent="Terrain" unique_id=1863478030]
+visible = false
 position = Vector2(0, 160)
 collision_mask = 0
 
@@ -85,6 +86,7 @@ shape = SubResource("RectangleShape2D_4q0k2")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="UpperFloor" type="StaticBody2D" parent="Terrain" unique_id=1236420614]
+visible = false
 position = Vector2(0, 160)
 collision_mask = 0
 
@@ -94,6 +96,7 @@ shape = SubResource("RectangleShape2D_ta6hp")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="Platform" type="StaticBody2D" parent="Terrain" unique_id=1379765425]
+visible = false
 collision_layer = 2
 collision_mask = 0
 
