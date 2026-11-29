@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		elapsed_time += delta
 
 func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
-	for layer in current_level.tilemap_gfx:
+	for layer in current_level.palette_gfx_foreground:
 		var swapper := Component.get_component(layer, PaletteSwapper) as PaletteSwapper
 		if not swapper:
 			swapper = PaletteSwapper.new()

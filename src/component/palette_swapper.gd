@@ -6,6 +6,7 @@ static var color_swap_mat: ShaderMaterial = null
 
 const PARAM_ORIG_PALETTE: StringName = &"original_colors"
 const PARAM_NEW_PALETTE: StringName = &"palette"
+const PARAM_COLOR_COUNT: StringName = &"color_count"
 
 @export var original_palette: Palette = null
 @export var current_palette: Palette = null
@@ -36,6 +37,11 @@ func apply_palette() -> void:
 	if not original_palette:
 		push_warning("cannot swap colors without original palette")
 		return
+	
+	target_material.set_shader_parameter(
+		PARAM_COLOR_COUNT, 
+		maxi(original_palette.colors.size(), current_palette.colors.size())
+	)
 	
 	target_material.set_shader_parameter(PARAM_ORIG_PALETTE, original_palette.colors)
 	target_material.set_shader_parameter(PARAM_NEW_PALETTE, current_palette.colors)
