@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="echo-game"
-run/main_scene="uid://c2uvpwdoqjqis"
+run/main_scene="uid://drviea7pl2hcg"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/gfx/icon.svg"
 
