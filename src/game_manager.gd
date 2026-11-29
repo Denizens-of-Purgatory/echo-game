@@ -7,14 +7,22 @@ signal on_resumed()
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
 @export var hero: Hero = null
+@export var default_foreground_palette: Palette = null
+@export var _foreground_palette: Palette = null
 
-var currentLevel: Level = null
+var current_level: Level = null
 var elapsed_time: float = 0
 
 var _is_paused: bool = false
 
 var is_paused: bool:
 	get: return _is_paused
+
+var foreground_palette: Palette:
+	get: return _foreground_palette
+	set(val):
+		_foreground_palette = val
+		apply_foreground_palette(val)
 
 func _search_for_level() -> void:
 	for child in get_tree().root.get_children():
@@ -58,7 +66,7 @@ func _search_for_camera() -> void:
 func _ready() -> void:
 	if not hero: _search_for_hero()
 	if not camera: _search_for_camera()
-	if not currentLevel: _search_for_level()
+	if not current_level: _search_for_level()
 	
 	if hero:
 		hero.reparent.call_deferred(get_tree().root)
@@ -78,6 +86,21 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not _is_paused:
 		elapsed_time += delta
+
+func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
+	for layer in current_level.tilemap_gfx:
+		var swapper := Component.get_component(layer, PaletteSwapper) as PaletteSwapper
+		if not swapper:
+			swapper = PaletteSwapper.new()
+			swapper._entity = layer
+			swapper.gfx_root = layer
+			swapper.original_palette = Game.default_foreground_palette
+			layer.add_child(swapper)
+		swapper.current_palette = palette
+		if swapper.is_node_ready():
+			swapper.apply_palette()
+		else:
+			swapper.ready.connect(swapper.apply_palette, CONNECT_ONE_SHOT)
 
 func pause() -> void:
 	if _is_paused: return

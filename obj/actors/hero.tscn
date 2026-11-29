@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://qg13ywutd1oc" path="res://src/component/input_controller.gd" id="4_4c2rd"]
 [ext_resource type="AudioStream" uid="uid://dwajfc8p6c02k" path="res://assets/sfx/gameplay/footstep1.wav" id="4_7q68b"]
 [ext_resource type="Script" uid="uid://e1fyl8sa5y8g" path="res://src/component/damage/damageable.gd" id="4_fnujx"]
+[ext_resource type="Resource" uid="uid://beedrcpymldq4" path="res://obj/palettes/placeholder_palette.tres" id="4_mguld"]
 [ext_resource type="AudioStream" uid="uid://bh8kntuydm8m3" path="res://assets/sfx/gameplay/player_hurt1.wav" id="4_ofcbm"]
 [ext_resource type="AudioStream" uid="uid://yso1divuddya" path="res://assets/sfx/gameplay/player_hurt2.wav" id="5_78xu5"]
 [ext_resource type="Script" uid="uid://n7kixcd52vn7" path="res://src/component/movement_animator.gd" id="5_1423e"]
@@ -25,12 +26,12 @@
 [ext_resource type="AudioStream" uid="uid://dx148vfphvurk" path="res://assets/sfx/gameplay/footstep5.wav" id="8_5in8y"]
 [ext_resource type="Script" uid="uid://bkiex56ji6k26" path="res://src/component/movement/platform_dropthrough.gd" id="8_5qfj1"]
 [ext_resource type="Script" uid="uid://7kmhc7hktvem" path="res://src/component/damage/death.gd" id="10_cslia"]
-[ext_resource type="Material" uid="uid://d1w4385ao0maa" path="res://assets/color_swap/color_swap.tres" id="13_30wli"]
 [ext_resource type="Script" uid="uid://wmdt362ndsil" path="res://src/component/movement/slippery.gd" id="14_l3e5e"]
 [ext_resource type="Script" uid="uid://dv5t3a5n8iuhd" path="res://src/component/melee_attack.gd" id="14_ytrcm"]
 [ext_resource type="Script" uid="uid://jmux6linguce" path="res://src/component/projectile_attack.gd" id="16_0grmx"]
 [ext_resource type="Script" uid="uid://842dtvcq7yaj" path="res://src/component/movement/movement_vector.gd" id="16_s4skh"]
 [ext_resource type="PackedScene" uid="uid://ccdjc7722gef5" path="res://obj/entities/hero_projectile.tscn" id="17_bl86j"]
+[ext_resource type="Script" uid="uid://ccbu8shwwhldg" path="res://src/component/palette_swapper.gd" id="32_7q68b"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_78xu5"]
 streams_count = 6
@@ -2240,6 +2241,7 @@ animations = [{
 
 [node name="Hero" type="RigidBody2D" unique_id=1140576921 node_paths=PackedStringArray("input_controller", "ladder_user") groups=["player"]]
 physics_interpolation_mode = 1
+texture_filter = 1
 collision_layer = 8
 collision_mask = 7
 can_sleep = false
@@ -2249,6 +2251,14 @@ input_controller = NodePath("InputController")
 ladder_user = NodePath("LadderUser")
 title = "Echo"
 metadata/_custom_type_script = "uid://5x2nutm2sa1c"
+
+[node name="PaletteSwapper" type="Node" parent="." unique_id=525668257 node_paths=PackedStringArray("gfx_root", "_entity")]
+script = ExtResource("32_7q68b")
+original_palette = ExtResource("4_mguld")
+current_palette = ExtResource("4_mguld")
+gfx_root = NodePath("..")
+_entity = NodePath("..")
+metadata/_custom_type_script = "uid://ccbu8shwwhldg"
 
 [node name="HeroSfx" type="Node" parent="." unique_id=469168052 node_paths=PackedStringArray("footstep_stream", "hurt_stream", "death_stream", "jump_stream", "dash_stream", "_entity")]
 script = ExtResource("2_xff1e")
@@ -2405,8 +2415,7 @@ shape = SubResource("CapsuleShape2D_el60q")
 debug_color = Color(0.861832, 0.00065092026, 0.87249124, 0.41960785)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=124769676]
-texture_filter = 1
-material = ExtResource("13_30wli")
+use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_v33n2")
 animation = &"Idle"
 frame = 1
