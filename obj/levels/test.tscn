@@ -1,143 +1,157 @@
-[gd_scene format=3 uid="uid://c2uvpwdoqjqis"]
+[gd_scene format=4 uid="uid://c2uvpwdoqjqis"]
 
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="1_wg718"]
 [ext_resource type="Script" uid="uid://bnkw38y6lklqh" path="res://src/testing/render_collision.gd" id="2_4q0k2"]
-[ext_resource type="PackedScene" uid="uid://bce7uh33o3x3k" path="res://obj/environment/ladder.tscn" id="3_ta6hp"]
+[ext_resource type="TileSet" uid="uid://8hl1divq65x5" path="res://obj/environment/tileset.tres" id="2_dasvw"]
+[ext_resource type="Script" uid="uid://csljil2xk7thc" path="res://src/component/environment/ladder.gd" id="4_dasvw"]
 [ext_resource type="PackedScene" uid="uid://bxca1stph2q1h" path="res://obj/camera.tscn" id="4_em65g"]
 [ext_resource type="PackedScene" uid="uid://bopgqfppcaj0o" path="res://obj/actors/crawler.tscn" id="5_3i6cy"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="6_doww4"]
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="7_ta6hp"]
-[ext_resource type="PackedScene" uid="uid://hupn30wnxt51" path="res://obj/levels/level01.tscn" id="8_em65g"]
+[ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="9_ayf5q"]
+[ext_resource type="PackedScene" uid="uid://drviea7pl2hcg" path="res://obj/levels/level_01_remake.tscn" id="9_dasvw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wg718"]
-size = Vector2(1024, 64)
+size = Vector2(656, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q640r"]
-size = Vector2(88, 48)
+size = Vector2(96, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dasvw"]
-size = Vector2(32, 368)
+size = Vector2(32, 384)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3i6cy"]
-size = Vector2(32, 512)
+size = Vector2(32, 528)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4q0k2"]
-size = Vector2(72, 144)
+size = Vector2(80, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ta6hp"]
-size = Vector2(168, 40)
+size = Vector2(176, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_07uws"]
-size = Vector2(96, 16)
+size = Vector2(96, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doww4"]
-size = Vector2(48, 16)
+size = Vector2(64, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_em65g"]
-size = Vector2(176, 16)
+size = Vector2(176, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xysrl"]
+size = Vector2(16, 240)
 
 [node name="Test" type="Node2D" unique_id=1407107177]
 
-[node name="Level" type="Node" parent="." unique_id=596911180 node_paths=PackedStringArray("spawn_point", "_entity")]
+[node name="Level" type="Node" parent="." unique_id=596911180 node_paths=PackedStringArray("spawn_point", "tilemap_gfx", "_entity")]
 script = ExtResource("6_doww4")
 spawn_point = NodePath("../Hero")
+tilemap_gfx = [NodePath("../Terrain/TileGraphics")]
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
+[node name="TileGraphics" type="TileMapLayer" parent="Terrain" unique_id=1376696109]
+tile_map_data = PackedByteArray("AADr////AAAAAAAAAADs////AAAFAAEAAADt////AAAEAAEAAADu////AAABAAAAAADv////AAACAAAAAADv/wAAAAACAAEAAADv/wEAAAACAAEAAADv/wIAAAACAAEAAADv/wMAAAAFAAIAAADv/wQAAAACAAEAAADv/wUAAAACAAEAAADv/wYAAAACAAEAAADv/wcAAAACAAEAAADu/wcAAAABAAEAAADt/wcAAAABAAEAAADs/wcAAAABAAEAAADr/wcAAAAAAAEAAADr/wYAAAAAAAEAAADr/wUAAAAAAAEAAADr/wQAAAAAAAEAAADr/wMAAAAAAAEAAADr/wIAAAAAAAEAAADr/wEAAAAAAAEAAADr/wAAAAAAAAEAAADs/wAAAAABAAEAAADu/wAAAAABAAEAAADt/wAAAAABAAEAAADt/wEAAAABAAEAAADu/wEAAAABAAEAAADs/wEAAAABAAEAAADs/wIAAAABAAEAAADs/wMAAAABAAEAAADs/wQAAAABAAEAAADs/wUAAAABAAEAAADs/wYAAAABAAEAAADt/wYAAAABAAEAAADu/wYAAAABAAEAAADu/wUAAAABAAEAAADu/wQAAAABAAEAAADu/wMAAAABAAEAAADu/wIAAAABAAEAAADt/wIAAAABAAEAAADt/wMAAAABAAEAAADt/wQAAAABAAEAAADt/wUAAAABAAEAAADt//7/AAACAAEAAADt//3/AAACAAEAAADt//z/AAACAAEAAADt//v/AAACAAEAAADt//r/AAACAAEAAADt//n/AAACAAEAAADt//j/AAACAAEAAADt//f/AAACAAEAAADt//b/AAACAAEAAADt//X/AAACAAEAAADt//T/AAACAAEAAADt//P/AAACAAEAAADt//L/AAACAAEAAADt//H/AAACAAEAAADt//D/AAACAAEAAADt/+//AAACAAEAAADt/+7/AAACAAEAAADt/+3/AAACAAEAAADt/+z/AAACAAEAAADt/+v/AAACAAEAAADt/+r/AAACAAEAAADt/+n/AAACAAEAAADt/+j/AAACAAEAAADs/+j/AAAAAAEAAADs/+n/AAAAAAEAAADs/+r/AAAAAAEAAADs/+v/AAAAAAEAAADs/+z/AAAAAAEAAADs/+3/AAAAAAEAAADs/+7/AAAAAAEAAADs/+//AAAAAAEAAADs//D/AAAAAAEAAADs//H/AAAAAAEAAADs//L/AAAAAAEAAADs//P/AAAAAAEAAADs//T/AAAAAAEAAADs//X/AAAAAAEAAADs//b/AAAAAAEAAADs//f/AAAAAAEAAADs//j/AAAAAAEAAADs//n/AAAAAAEAAADs//r/AAAAAAEAAADs//v/AAAAAAEAAADs//z/AAAAAAEAAADs//3/AAAAAAEAAADs//7/AAAAAAEAAADr/wgAAAAAAAEAAAAOAAsAAAABAAIAAAAOAAoAAAABAAEAAAAOAAkAAAABAAEAAAAOAAgAAAABAAEAAAANAAsAAAABAAIAAAANAAoAAAABAAEAAAANAAkAAAABAAEAAAANAAgAAAABAAEAAAAMAAsAAAABAAIAAAAMAAoAAAABAAEAAAAMAAkAAAABAAEAAAAMAAgAAAAFAAEAAAALAAsAAAABAAIAAAALAAoAAAABAAEAAAALAAkAAAABAAEAAAALAAgAAAABAAAAAAAKAAsAAAABAAIAAAAKAAoAAAABAAEAAAAKAAkAAAABAAEAAAAKAAgAAAABAAAAAAAJAAsAAAABAAIAAAAJAAoAAAABAAEAAAAJAAkAAAABAAEAAAAJAAgAAAABAAAAAAAIAAsAAAABAAIAAAAIAAoAAAABAAEAAAAIAAkAAAABAAEAAAAIAAgAAAABAAAAAAAHAAsAAAABAAIAAAAHAAoAAAABAAEAAAAHAAkAAAABAAEAAAAHAAgAAAABAAAAAAAGAAsAAAABAAIAAAAGAAoAAAABAAEAAAAGAAkAAAABAAEAAAAGAAgAAAABAAAAAAAFAAsAAAABAAIAAAAFAAoAAAABAAEAAAAFAAkAAAABAAEAAAAFAAgAAAABAAAAAAAEAAsAAAABAAIAAAAEAAoAAAABAAEAAAAEAAkAAAABAAEAAAAEAAgAAAABAAAAAAADAAsAAAABAAIAAAADAAoAAAABAAEAAAADAAkAAAABAAEAAAADAAgAAAABAAAAAAACAAsAAAABAAIAAAACAAoAAAABAAEAAAACAAkAAAABAAEAAAACAAgAAAABAAAAAAABAAsAAAABAAIAAAABAAoAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAAAAAAAAAsAAAABAAIAAAAAAAoAAAABAAEAAAAAAAkAAAABAAEAAAAAAAgAAAABAAAAAAD//wsAAAABAAIAAAD//woAAAABAAEAAAD//wkAAAABAAEAAAD//wgAAAABAAAAAAD+/wsAAAABAAIAAAD+/woAAAABAAEAAAD+/wkAAAABAAEAAAD+/wgAAAABAAAAAAD9/wsAAAABAAIAAAD9/woAAAABAAEAAAD9/wkAAAABAAEAAAD9/wgAAAABAAAAAAD8/wsAAAABAAIAAAD8/woAAAABAAEAAAD8/wkAAAABAAEAAAD8/wgAAAABAAAAAAD7/wsAAAABAAIAAAD7/woAAAABAAEAAAD7/wkAAAABAAEAAAD7/wgAAAABAAAAAAD6/wsAAAABAAIAAAD6/woAAAABAAEAAAD6/wkAAAABAAEAAAD6/wgAAAABAAAAAAD5/wsAAAABAAIAAAD5/woAAAABAAEAAAD5/wkAAAABAAEAAAD5/wgAAAABAAAAAAD4/wsAAAABAAIAAAD4/woAAAABAAEAAAD4/wkAAAABAAEAAAD4/wgAAAABAAAAAAD3/wsAAAABAAIAAAD3/woAAAABAAEAAAD3/wkAAAABAAEAAAD3/wgAAAABAAAAAAD2/wsAAAABAAIAAAD2/woAAAABAAEAAAD2/wkAAAABAAEAAAD2/wgAAAABAAAAAAD1/wsAAAABAAIAAAD1/woAAAABAAEAAAD1/wkAAAABAAEAAAD1/wgAAAABAAAAAAD0/wsAAAABAAIAAAD0/woAAAABAAEAAAD0/wkAAAABAAEAAAD0/wgAAAABAAAAAADz/wsAAAABAAIAAADz/woAAAABAAEAAADz/wkAAAABAAEAAADz/wgAAAABAAAAAADy/wsAAAABAAIAAADy/woAAAABAAEAAADy/wkAAAABAAEAAADy/wgAAAABAAAAAADx/wsAAAABAAIAAADx/woAAAABAAEAAADx/wkAAAABAAEAAADx/wgAAAABAAAAAADw/wsAAAABAAIAAADw/woAAAABAAEAAADw/wkAAAABAAEAAADw/wgAAAABAAAAAADv/wsAAAABAAIAAADv/woAAAABAAEAAADv/wkAAAABAAEAAADv/wgAAAAEAAEAAADu/wsAAAABAAIAAADu/woAAAABAAEAAADu/wkAAAABAAEAAADu/wgAAAABAAEAAADt/wsAAAABAAIAAADt/woAAAABAAEAAADt/wkAAAABAAEAAADt/wgAAAABAAEAAADs/wsAAAABAAIAAADs/woAAAABAAEAAADs/wkAAAABAAEAAADs/wgAAAABAAEAAADr/wsAAAAAAAIAAADr/woAAAAAAAEAAADr/wkAAAAAAAEAAAATAAsAAAACAAIAAAATAAoAAAACAAEAAAATAAkAAAACAAEAAAATAAgAAAACAAEAAAASAAsAAAABAAIAAAASAAoAAAABAAEAAAASAAkAAAABAAEAAAASAAgAAAABAAEAAAARAAsAAAABAAIAAAARAAoAAAABAAEAAAARAAkAAAABAAEAAAARAAgAAAABAAEAAAAQAAsAAAABAAIAAAAQAAoAAAABAAEAAAAQAAkAAAABAAEAAAAQAAgAAAABAAEAAAAPAAsAAAABAAIAAAAPAAoAAAABAAEAAAAPAAkAAAABAAEAAAAPAAgAAAABAAEAAAATAAcAAAACAAEAAAATAAYAAAACAAEAAAATAAUAAAACAAEAAAASAAcAAAABAAEAAAASAAYAAAABAAEAAAASAAUAAAAFAAEAAAARAAcAAAABAAEAAAARAAYAAAABAAEAAAARAAUAAAABAAAAAAAQAAcAAAABAAEAAAAQAAYAAAABAAEAAAAQAAUAAAABAAAAAAAPAAcAAAABAAEAAAAPAAYAAAABAAEAAAAPAAUAAAABAAAAAAAOAAcAAAABAAEAAAAOAAYAAAABAAEAAAAOAAUAAAABAAAAAAANAAcAAAABAAEAAAANAAYAAAABAAEAAAANAAUAAAABAAAAAAAMAAcAAAAAAAEAAAAMAAYAAAAAAAEAAAAMAAUAAAAAAAAAAAATAAQAAAACAAEAAAATAAMAAAACAAEAAAATAAIAAAACAAEAAAATAAEAAAACAAEAAAATAAAAAAACAAEAAAATAP//AAACAAEAAAATAP7/AAACAAEAAAATAP3/AAACAAEAAAATAPz/AAACAAEAAAATAPv/AAACAAEAAAATAPr/AAACAAEAAAATAPn/AAACAAEAAAATAPj/AAACAAEAAAATAPf/AAACAAEAAAATAPb/AAACAAEAAAATAPX/AAACAAEAAAATAPT/AAACAAEAAAATAPP/AAACAAEAAAATAPL/AAACAAEAAAATAPH/AAACAAEAAAATAPD/AAACAAEAAAASAAQAAAAAAAEAAAASAAMAAAAAAAEAAAASAAIAAAAAAAEAAAASAAEAAAAHAAIAAAASAAAAAAAAAAEAAAASAP//AAAAAAEAAAASAP7/AAAAAAEAAAASAP3/AAAHAAIAAAASAPz/AAAAAAEAAAASAPv/AAAAAAEAAAASAPr/AAAAAAEAAAASAPn/AAAHAAIAAAASAPj/AAAAAAEAAAASAPf/AAAAAAEAAAASAPb/AAAAAAEAAAASAPX/AAAAAAEAAAASAPT/AAAAAAEAAAASAPP/AAAAAAEAAAASAPL/AAAAAAEAAAASAPH/AAAAAAEAAAASAPD/AAAAAAEAAAATAO//AAACAAEAAAATAO7/AAACAAEAAAATAO3/AAACAAEAAAATAOz/AAACAAEAAAATAOv/AAACAAEAAAATAOr/AAACAAEAAAATAOn/AAACAAEAAAATAOj/AAACAAEAAAASAO//AAAAAAEAAAASAO7/AAAAAAEAAAASAO3/AAAAAAEAAAASAOz/AAAAAAEAAAASAOv/AAAAAAEAAAASAOr/AAAAAAEAAAASAOn/AAAAAAEAAAASAOj/AAAAAAEAAAATAOf/AAACAAAAAAASAOf/AAAAAAAAAADt/+f/AAACAAAAAADs/+f/AAAAAAAAAAAGAPv/AAACAAIAAAAGAPr/AAACAAEAAAAGAPn/AAABAAQAAAAFAPv/AAABAAIAAAAFAPr/AAABAAEAAAAFAPn/AAABAAAAAAAEAPv/AAABAAIAAAAEAPr/AAABAAEAAAAEAPn/AAABAAAAAAADAPv/AAABAAIAAAADAPr/AAABAAEAAAADAPn/AAABAAAAAAACAPv/AAABAAIAAAACAPr/AAABAAEAAAACAPn/AAABAAAAAAABAPv/AAABAAIAAAABAPr/AAABAAEAAAABAPn/AAABAAAAAAAAAPv/AAABAAIAAAAAAPr/AAABAAEAAAAAAPn/AAABAAAAAAD///v/AAABAAIAAAD///r/AAABAAEAAAD///n/AAABAAAAAAD+//v/AAABAAIAAAD+//r/AAABAAEAAAD+//n/AAABAAAAAAD9//v/AAABAAIAAAD9//r/AAABAAEAAAD9//n/AAABAAAAAAD8//v/AAAAAAIAAAD8//r/AAAAAAEAAAD8//n/AAAAAAAAAAARAPn/AAABAAMAAAAQAPn/AAABAAMAAAAPAPn/AAABAAMAAAAOAPn/AAABAAMAAAANAPn/AAABAAMAAAAMAPn/AAABAAMAAAALAPn/AAABAAMAAAAKAPn/AAABAAMAAAAJAPn/AAABAAMAAAAIAPn/AAABAAMAAAAHAPn/AAABAAMAAAARAP3/AAABAAMAAAAQAP3/AAABAAMAAAAPAP3/AAABAAMAAAAOAP3/AAAAAAMAAAARAAEAAAABAAMAAAAQAAEAAAABAAMAAAAPAAEAAAABAAMAAAAOAAEAAAAAAAMAAAD1/wMAAAACAAMAAAD0/wMAAAABAAMAAADz/wMAAAABAAMAAADy/wMAAAABAAMAAADx/wMAAAABAAMAAADw/wMAAAABAAMAAAA=")
+tile_set = ExtResource("2_dasvw")
+
 [node name="Ground" type="StaticBody2D" parent="Terrain" unique_id=1863478030]
+visible = false
 position = Vector2(0, 160)
 collision_mask = 0
 
-[node name="RenderCollision" type="Node" parent="Terrain/Ground" unique_id=391545063]
-script = ExtResource("2_4q0k2")
-fill_color = Color(0.3020107, 0.40165856, 0.49168622, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground" unique_id=829966297]
+position = Vector2(-8, 0)
 shape = SubResource("RectangleShape2D_wg718")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Terrain/Ground" unique_id=775876754]
-position = Vector2(236, -56)
+position = Vector2(240, -56)
 shape = SubResource("RectangleShape2D_q640r")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Terrain/Ground" unique_id=725610582]
-position = Vector2(-296, -360)
+position = Vector2(-304, -368)
 shape = SubResource("RectangleShape2D_dasvw")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Terrain/Ground" unique_id=1849446304]
-position = Vector2(296, -288)
+position = Vector2(304, -296)
 shape = SubResource("RectangleShape2D_3i6cy")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Terrain/Ground" unique_id=1746511863]
-position = Vector2(-292, -104)
+position = Vector2(-296, -104)
 shape = SubResource("RectangleShape2D_4q0k2")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="UpperFloor" type="StaticBody2D" parent="Terrain" unique_id=1236420614]
+visible = false
 position = Vector2(0, 160)
 collision_mask = 0
 
-[node name="RenderCollision" type="Node" parent="Terrain/UpperFloor" unique_id=157941971]
-script = ExtResource("2_4q0k2")
-fill_color = Color(0.3020107, 0.40165856, 0.49168622, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
-
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Terrain/UpperFloor" unique_id=195124678]
-position = Vector2(20, -244)
+position = Vector2(24, -248)
 shape = SubResource("RectangleShape2D_ta6hp")
 debug_color = Color(3.5616756e-06, 0.5948607, 0.73052585, 0.41960785)
 
 [node name="Platform" type="StaticBody2D" parent="Terrain" unique_id=1379765425]
+visible = false
 collision_layer = 2
 collision_mask = 0
 
-[node name="RenderCollision" type="Node" parent="Terrain/Platform" unique_id=1648033605]
-script = ExtResource("2_4q0k2")
-fill_color = Color(0.47160023, 0.33184403, 0.23294911, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Platform" unique_id=1074562559]
-position = Vector2(-208, 64)
+position = Vector2(-208, 52)
 shape = SubResource("RectangleShape2D_07uws")
 one_way_collision = true
 debug_color = Color(0.60043633, 0.37415928, 4.813075e-07, 0.41960785)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Terrain/Platform" unique_id=1871726690]
-position = Vector2(256, 32)
+position = Vector2(256, 20)
 shape = SubResource("RectangleShape2D_doww4")
 one_way_collision = true
 debug_color = Color(0.60043633, 0.37415928, 4.813075e-07, 0.41960785)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Terrain/Platform" unique_id=574511293]
-position = Vector2(256, -32)
+position = Vector2(256, -44)
 shape = SubResource("RectangleShape2D_doww4")
 one_way_collision = true
 debug_color = Color(0.60043633, 0.37415928, 4.813075e-07, 0.41960785)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Terrain/Platform" unique_id=1729755250]
-position = Vector2(192, -96)
+position = Vector2(200, -108)
 shape = SubResource("RectangleShape2D_em65g")
 one_way_collision = true
 debug_color = Color(0.60043633, 0.37415928, 4.813075e-07, 0.41960785)
 
 [node name="TerrainAreas" type="Node2D" parent="." unique_id=197704875]
 
-[node name="Ladder" parent="TerrainAreas" unique_id=191418472 instance=ExtResource("3_ta6hp")]
+[node name="Ladder" type="Area2D" parent="TerrainAreas" unique_id=191418472]
 position = Vector2(16, -104)
+collision_layer = 4
+collision_mask = 0
 
-[node name="Ladder" parent="TerrainAreas/Ladder" index="1" unique_id=1108424838 node_paths=PackedStringArray("ignore_colliders")]
+[node name="RenderCollision" type="Node" parent="TerrainAreas/Ladder" unique_id=964320015]
+script = ExtResource("2_4q0k2")
+fill_color = Color(0.2645837, 0.24574038, 0.0936724, 1)
+metadata/_custom_type_script = "uid://bnkw38y6lklqh"
+
+[node name="Ladder" type="Node" parent="TerrainAreas/Ladder" unique_id=1108424838 node_paths=PackedStringArray("ignore_colliders", "_entity")]
+script = ExtResource("4_dasvw")
 ignore_colliders = [NodePath("../../../Terrain/UpperFloor")]
+_entity = NodePath("..")
+metadata/_custom_type_script = "uid://csljil2xk7thc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainAreas/Ladder" unique_id=1752184242]
+position = Vector2(0, 112)
+shape = SubResource("RectangleShape2D_xysrl")
+debug_color = Color(0.39899087, 0.37668952, 0.07582962, 0.41960785)
 
 [node name="Camera" parent="." unique_id=1135763348 instance=ExtResource("4_em65g")]
 
 [node name="Crawler" parent="." unique_id=1410108048 instance=ExtResource("5_3i6cy")]
-position = Vector2(64, -112)
+position = Vector2(-168, 32)
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("1_wg718")]
 position = Vector2(-64, 64)
@@ -146,7 +160,9 @@ position = Vector2(-64, 64)
 position = Vector2(176, 112)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
-next_level_scene = ExtResource("8_em65g")
+next_level_scene = ExtResource("9_dasvw")
 
-[editable path="TerrainAreas/Ladder"]
+[node name="Turret" parent="." unique_id=721404364 instance=ExtResource("9_ayf5q")]
+position = Vector2(-56, -128)
+
 [editable path="NextLevelPortal"]

@@ -39,10 +39,10 @@ static func load_level(scene: PackedScene) -> Level:
 
 static func start_level(level: Level) -> void:
 	# unload the previous level and set the new level
-	if is_instance_valid(Game.currentLevel):
-		Game.currentLevel.on_end.emit()
-		Game.currentLevel.entity.queue_free()
-	Game.currentLevel = level
+	if is_instance_valid(Game.current_level):
+		Game.current_level.on_end.emit()
+		Game.current_level.entity.queue_free()
+	Game.current_level = level
 	
 	# add the level to the scene
 	if not level.entity.get_parent():
@@ -51,6 +51,7 @@ static func start_level(level: Level) -> void:
 	
 	# start the next level
 	Game.hero.global_position = level.spawn_point.global_position
+	Game.apply_foreground_palette()
 	level.on_start.emit()
 	
 	print("Starting level: %s" % [level.level_title])
@@ -60,6 +61,7 @@ signal on_end()
 
 @export var level_title: String = "Default Level Name"
 @export var spawn_point: Node2D = null
+@export var palette_gfx_foreground: Array[CanvasItem] = []
 
 var elapsed_time: float = 0
 
@@ -67,7 +69,7 @@ func _ready() -> void:
 	if false: on_end.emit() # just to silence the false compiler warning
 	
 	# assert only properly loaded levels are added to the scene
-	assert(Game.currentLevel == self)
+	assert(Game.current_level == self)
 
 func _process(delta: float) -> void:
 	elapsed_time += delta

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Palette" format=3 uid="uid://ccwv7m6n3o56c"]
+
+[ext_resource type="Script" uid="uid://dva6653h1vnc8" path="res://src/palette.gd" id="1_5b7qb"]
+
+[resource]
+script = ExtResource("1_5b7qb")
+colors = Array[Color]([Color(0.4392157, 0.3882353, 0.4, 1), Color(0.8392157, 0.8509804, 0.8901961, 1), Color(0.99215686, 0.9411765, 0.8117647, 1), Color(0.7411765, 0.5294118, 0.22352941, 1)])
+metadata/_custom_type_script = "uid://dva6653h1vnc8"
