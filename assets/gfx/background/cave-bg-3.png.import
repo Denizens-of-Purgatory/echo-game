@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3w5py1pu556d"
-path="res://.godot/imported/cave_bg.png-26d3cad42c2111811c479d07e1765094.ctex"
+uid="uid://cxdlatgw5xqjm"
+path="res://.godot/imported/cave-bg-3.png-00c16ec4e8734f852039511a0d3fe53a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gfx/cave_bg.png"
-dest_files=["res://.godot/imported/cave_bg.png-26d3cad42c2111811c479d07e1765094.ctex"]
+source_file="res://assets/gfx/background/cave-bg-3.png"
+dest_files=["res://.godot/imported/cave-bg-3.png-00c16ec4e8734f852039511a0d3fe53a.ctex"]
 
 [params]
 

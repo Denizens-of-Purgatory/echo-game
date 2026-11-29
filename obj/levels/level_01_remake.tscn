@@ -1,8 +1,11 @@
 [gd_scene format=4 uid="uid://drviea7pl2hcg"]
 
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="1_e6w6x"]
+[ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="2_mx84o"]
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="3_alc5w"]
+[ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="3_m1te1"]
 [ext_resource type="TileSet" uid="uid://8hl1divq65x5" path="res://obj/environment/tileset.tres" id="3_mx84o"]
+[ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="4_5yem7"]
 [ext_resource type="Texture2D" uid="uid://dhrau7nmxp2vj" path="res://assets/Obstacles/Spikes/Individual Spike.png" id="4_m1te1"]
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="5_5yem7"]
 [ext_resource type="PackedScene" uid="uid://cxfmyy631abfr" path="res://src/level/falling_platform.tscn" id="6_sp48m"]
@@ -10,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bce7uh33o3x3k" path="res://obj/environment/ladder.tscn" id="8_gi0yw"]
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="9_q1lhj"]
 [ext_resource type="PackedScene" uid="uid://cuoc4k1r40x0k" path="res://obj/levels/level02.tscn" id="10_ppgp8"]
-[ext_resource type="Texture2D" uid="uid://b3w5py1pu556d" path="res://assets/gfx/cave_bg.png" id="11_mx84o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6w6x"]
 size = Vector2(733, 321)
@@ -123,7 +125,27 @@ repeat_times = 9
 
 [node name="Layer1" type="Sprite2D" parent="Background/Layer1" unique_id=110898523]
 use_parent_material = true
-texture = ExtResource("11_mx84o")
+texture = ExtResource("2_mx84o")
+
+[node name="Layer2" type="Parallax2D" parent="Background" unique_id=159110043]
+use_parent_material = true
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer2" type="Sprite2D" parent="Background/Layer2" unique_id=959060981]
+use_parent_material = true
+texture = ExtResource("3_m1te1")
+
+[node name="Layer3" type="Parallax2D" parent="Background" unique_id=761911437]
+use_parent_material = true
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer3" type="Sprite2D" parent="Background/Layer3" unique_id=2033791239]
+use_parent_material = true
+texture = ExtResource("4_5yem7")
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
@@ -270,7 +292,6 @@ position = Vector2(912, -183)
 shape = SubResource("RectangleShape2D_oc1un")
 
 [node name="Hazards" type="Node2D" parent="Terrain" unique_id=1552924198]
-visible = false
 
 [node name="FallSpike" parent="Terrain/Hazards" unique_id=1624905487 instance=ExtResource("3_alc5w")]
 position = Vector2(857, -74)
