@@ -11,12 +11,26 @@ extends Component
 var _playing_footsteps: bool = false
 var _footstep_wait: float = 0
 var _death_comp: Death = null
+var _ground_detection: GroundDetection = null
+var _movement_vector: MovementVector = null
 
 var death: Death:
 	get:
 		if not _death_comp:
 			_death_comp = Component.get_component(entity, Death)
 		return _death_comp
+
+var ground_detection: GroundDetection:
+	get:
+		if not _ground_detection:
+			_ground_detection = Component.get_component(entity, GroundDetection)
+		return _ground_detection
+
+var movement_vector: MovementVector:
+	get:
+		if not _movement_vector:
+			_movement_vector = Component.get_component(entity, MovementVector)
+		return _movement_vector
 
 func _ready() -> void:
 	death.on_die.connect(play_death)
@@ -34,8 +48,12 @@ func _process(delta: float) -> void:
 	_handle_footsteps(delta)
 
 func _handle_footsteps(delta: float) -> void:
+	if movement_vector and ground_detection:
+		if ground_detection.is_on_ground() and absf(movement_vector.movement_vector.x) > 0.1:
+			play_footsteps()
+	if _footstep_wait > 0:
+		_footstep_wait -= delta
 	if not _playing_footsteps: return
-	_footstep_wait -= delta
 	if _footstep_wait <= 0:
 		footstep_stream.play(0)
 		_playing_footsteps = false

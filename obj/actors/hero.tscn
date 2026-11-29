@@ -2267,6 +2267,7 @@ hurt_stream = NodePath("Hurt")
 death_stream = NodePath("Death")
 jump_stream = NodePath("Jump")
 dash_stream = NodePath("Jump")
+footstep_interval = 0.3
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://60ewolyrdeju"
 
