@@ -43,9 +43,10 @@ size = Vector2(16, 240)
 
 [node name="Test" type="Node2D" unique_id=1407107177]
 
-[node name="Level" type="Node" parent="." unique_id=596911180 node_paths=PackedStringArray("spawn_point", "_entity")]
+[node name="Level" type="Node" parent="." unique_id=596911180 node_paths=PackedStringArray("spawn_point", "tilemap_gfx", "_entity")]
 script = ExtResource("6_doww4")
 spawn_point = NodePath("../Hero")
+tilemap_gfx = [NodePath("../Terrain/TileGraphics")]
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
 
@@ -150,7 +151,7 @@ debug_color = Color(0.39899087, 0.37668952, 0.07582962, 0.41960785)
 [node name="Camera" parent="." unique_id=1135763348 instance=ExtResource("4_em65g")]
 
 [node name="Crawler" parent="." unique_id=1410108048 instance=ExtResource("5_3i6cy")]
-position = Vector2(-168, 40)
+position = Vector2(-168, 32)
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("1_wg718")]
 position = Vector2(-64, 64)

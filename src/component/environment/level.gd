@@ -60,6 +60,7 @@ signal on_end()
 
 @export var level_title: String = "Default Level Name"
 @export var spawn_point: Node2D = null
+@export var tilemap_gfx: Array[TileMapLayer] = []
 
 var elapsed_time: float = 0
 
