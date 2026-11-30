@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bceffp1h7h6uh" path="res://assets/Walls/Walls.png" id="1_ctuw1"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="1_fiwsv"]
+[ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="4_au5x8"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="4_bs60f"]
+[ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="5_bs60f"]
+[ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="6_mav0u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4w6c"]
 texture = ExtResource("1_ctuw1")
@@ -50,4 +53,38 @@ tile_set = SubResource("TileSet_k8ckf")
 [node name="Camera" type="Camera2D" parent="." unique_id=1127553788]
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_bs60f")]
+texture_filter = 0
 position = Vector2(-141, 13)
+
+[node name="Background" type="Node2D" parent="." unique_id=140220141]
+z_index = -100
+
+[node name="Layer1" type="Parallax2D" parent="Background" unique_id=2015272824]
+use_parent_material = true
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer1" type="Sprite2D" parent="Background/Layer1" unique_id=1671558630]
+use_parent_material = true
+texture = ExtResource("4_au5x8")
+
+[node name="Layer2" type="Parallax2D" parent="Background" unique_id=1098525527]
+use_parent_material = true
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer2" type="Sprite2D" parent="Background/Layer2" unique_id=674062990]
+use_parent_material = true
+texture = ExtResource("5_bs60f")
+
+[node name="Layer3" type="Parallax2D" parent="Background" unique_id=1354902543]
+use_parent_material = true
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer3" type="Sprite2D" parent="Background/Layer3" unique_id=233638826]
+use_parent_material = true
+texture = ExtResource("6_mav0u")
