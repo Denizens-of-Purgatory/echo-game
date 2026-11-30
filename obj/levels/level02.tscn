@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="5_e3fjr"]
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="6_ir0lw"]
 [ext_resource type="PackedScene" uid="uid://3pa5rymavasp" path="res://obj/levels/level03.tscn" id="7_lr6bn"]
+[ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="9_pc0bw"]
+[ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_xt7du"]
+[ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="11_6klb7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4w6c"]
 texture = ExtResource("1_qf0bk")
@@ -177,12 +180,45 @@ scale = Vector2(1.0158606, 1)
 [node name="Camera" type="Camera2D" parent="." unique_id=1127553788]
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_lr6bn")]
-position = Vector2(-296, -11)
+position = Vector2(1891, -34)
 
 [node name="NextLevelPortal" parent="." unique_id=1976154138 instance=ExtResource("6_ir0lw")]
 position = Vector2(768, 112)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("7_lr6bn")
+
+[node name="Background" type="Node2D" parent="." unique_id=1999621843]
+z_index = -100
+
+[node name="Layer1" type="Parallax2D" parent="Background" unique_id=859081608]
+use_parent_material = true
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer1" type="Sprite2D" parent="Background/Layer1" unique_id=779084807]
+use_parent_material = true
+texture = ExtResource("9_pc0bw")
+
+[node name="Layer2" type="Parallax2D" parent="Background" unique_id=1348240835]
+use_parent_material = true
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer2" type="Sprite2D" parent="Background/Layer2" unique_id=766759189]
+use_parent_material = true
+texture = ExtResource("10_xt7du")
+
+[node name="Layer3" type="Parallax2D" parent="Background" unique_id=1459026674]
+use_parent_material = true
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(256, 256)
+repeat_times = 9
+
+[node name="Layer3" type="Sprite2D" parent="Background/Layer3" unique_id=740195854]
+use_parent_material = true
+texture = ExtResource("11_6klb7")
 
 [editable path="NextLevelPortal"]
