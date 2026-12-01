@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://8hl1divq65x5"]
 
-[ext_resource type="Texture2D" uid="uid://dial7uc7j1jim" path="res://assets/gfx/tileset.png" id="1_ti1md"]
+[ext_resource type="Texture2D" uid="uid://bp0lv2vbf7o5e" path="res://assets/gfx/tileset_2.png" id="1_ti1md"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_ti1md"]
 tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 1, 131072, 0, 2, 1, 65536, 0, 65537, 65536, 1, 131073, 65536, 2, 2, 131072, 0, 65538, 131072, 1, 131074, 131072, 2)
