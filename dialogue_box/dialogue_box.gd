@@ -11,7 +11,6 @@ static var is_active: bool = false
 @export var advance_action: StringName = &"ui_accept"
 
 @onready var portrait: TextureRect = %Picture
-@onready var name_label: Label = %SpeakerLabel
 @onready var text_label: RichTextLabel = %Dialogue
 
 var _lines: Array = []
@@ -55,7 +54,6 @@ func _next() -> void:
 		return
 
 	var line: Dictionary = _lines[_index]
-	name_label.text = line.get("name", "")
 	portrait.texture = line.get("portrait", null)
 	text_label.text = line.get("text", "")
 	text_label.visible_characters = 0

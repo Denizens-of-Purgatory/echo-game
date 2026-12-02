@@ -31,7 +31,6 @@ func _on_body_entered(body: Node2D) -> void:
 	var data: Array = []
 	for line in lines:
 		data.append({
-			"name": line.speaker_name,
 			"portrait": line.portrait,
 			"text": line.text,
 		})
