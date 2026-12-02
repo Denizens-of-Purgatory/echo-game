@@ -5,12 +5,18 @@ extends Area2D
 @export var lines: Array[DialogueLine] = []
 ## If true, the trigger only fires once, then removes itself.
 @export var one_shot: bool = true
+## If true, plays as soon as the level loads instead of waiting for the player.
+@export var play_on_start: bool = false
 
 var _box: DialogueBox
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	if play_on_start:
+		# wait a frame so the DialogueBox has finished its own _ready
+		await get_tree().process_frame
+		_play()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -18,7 +24,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		print("  not in group 'player', ignoring")
 		return
+	_play()
 
+
+func _play() -> void:
 	# look the box up now, not in _ready, because the box may not be ready yet
 	_box = get_tree().get_first_node_in_group("dialogue_box") as DialogueBox
 	if _box == null:
