@@ -245,7 +245,7 @@ scale = Vector2(1.0158606, 1)
 [node name="Camera" type="Camera2D" parent="." unique_id=1127553788]
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_lr6bn")]
-position = Vector2(-1741, 91)
+position = Vector2(-1715, 102)
 
 [node name="NextLevelPortal" parent="." unique_id=1976154138 instance=ExtResource("6_ir0lw")]
 position = Vector2(768, 112)
