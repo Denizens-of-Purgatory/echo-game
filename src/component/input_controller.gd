@@ -77,4 +77,6 @@ func _process(_delta: float) -> void:
 		dash.dash(last_horizontal_facing_direction)
 
 func is_action_pressed(action_id: StringName) -> bool:
+	if DialogueBox.is_active:
+		return false
 	return action_pressed_map.get(action_id, false)
