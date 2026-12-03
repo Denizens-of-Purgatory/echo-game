@@ -1,7 +1,60 @@
 [gd_scene format=3 uid="uid://cxfmyy631abfr"]
 
 [ext_resource type="Script" uid="uid://bekksh8m32kba" path="res://src/level/falling_platform.gd" id="1_n8rnf"]
-[ext_resource type="TileSet" uid="uid://6wvg170iq42u" path="res://assets/Walls/walls.tres" id="2_2egsa"]
+[ext_resource type="Texture2D" uid="uid://bp0lv2vbf7o5e" path="res://assets/gfx/tileset_2.png" id="2_n8rnf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2egsa"]
+texture = ExtResource("2_n8rnf")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_nefgf"]
+sources/0 = SubResource("TileSetAtlasSource_2egsa")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w43j"]
 size = Vector2(48, 15)
@@ -14,8 +67,8 @@ collision_mask = 0
 script = ExtResource("1_n8rnf")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=583571]
-tile_map_data = PackedByteArray(0, 0, 1, 0, 255, 255, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 255, 255, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 255, 255, 0, 0, 2, 0, 0, 0, 0, 0)
-tile_set = ExtResource("2_2egsa")
+tile_map_data = PackedByteArray(0, 0, 1, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 2, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 3, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0)
+tile_set = SubResource("TileSet_nefgf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=568266647]
 position = Vector2(40, -8.5)
