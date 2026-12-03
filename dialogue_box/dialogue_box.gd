@@ -22,6 +22,7 @@ var _typing := false
 @onready var panel: PanelContainer = $PanelContainer   # use your node's actual name
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("dialogue_box")
 	text_label.bbcode_enabled = true
 

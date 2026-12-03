@@ -120,6 +120,17 @@ size = Vector2(48, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ajjp"]
 size = Vector2(16, 240)
 
+[sub_resource type="Resource" id="Resource_2su0y"]
+script = ExtResource("16_gi0yw")
+portrait = ExtResource("17_gi0yw")
+text = "Rue? Rue! Can you hear me?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_kae1u"]
+script = ExtResource("16_gi0yw")
+text = "You must worry about yourself before you worry about your…friend."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
 [sub_resource type="Resource" id="Resource_gi0yw"]
 script = ExtResource("16_gi0yw")
 speaker_name = "Player"
@@ -574,6 +585,7 @@ position = Vector2(1600, -672)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("10_ppgp8")
+cutscene_lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_2su0y"), SubResource("Resource_kae1u")])
 
 [node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=1289758211]
 

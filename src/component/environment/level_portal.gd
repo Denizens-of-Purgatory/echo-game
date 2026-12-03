@@ -1,8 +1,9 @@
-class_name  LevelPortal
+class_name LevelPortal
 extends Component
 
 @export var next_level_scene: PackedScene = null
 @export var cutscene: Texture2D = null
+@export var cutscene_lines: Array[DialogueLine] = []
 
 func _ready() -> void:
 	assert(entity is Area2D)
@@ -13,10 +14,17 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is Hero: return
 	if cutscene:
 		Game.fade_to_cutscene(cutscene)
-		Game.on_cutscene_fade.connect(_goto_next_level, CONNECT_ONE_SHOT)
+		Game.on_cutscene_fade.connect(_on_cutscene_shown, CONNECT_ONE_SHOT)
 	else:
 		_goto_next_level()
 
-func _goto_next_level():
+func _on_cutscene_shown() -> void:
+	var box := get_tree().get_first_node_in_group("dialogue_box") as DialogueBox
+	if box and not cutscene_lines.is_empty():
+		box.start(cutscene_lines.map(func(l): return {"portrait": l.portrait, "text": l.text}))
+		await box.dialogue_finished
+	_goto_next_level()
+
+func _goto_next_level() -> void:
 	var level := Level.load_level(next_level_scene)
 	Level.start_level(level)
