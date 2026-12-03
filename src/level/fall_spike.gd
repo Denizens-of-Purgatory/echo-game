@@ -3,7 +3,7 @@ extends Node2D
 
 @export var fall_speed: float = 450.0
 @export var warning_delay: float = 0.35
-@export var max_fall_distance: float = 600.0
+@export var max_fall_distance: float = 3000
 
 @onready var trigger: Area2D = $TriggerArea
 @onready var moving_spike: Node2D = $MovingSpike
@@ -60,20 +60,6 @@ func _physics_process(delta: float) -> void:
 
 	var step: float = minf(fall_speed * delta, remaining)
 
-	# Stops when hitting ground
-	# ground_ray.target_position = Vector2(0, step + 2.0)
-	# ground_ray.force_raycast_update()
 
-	#if ground_ray.is_colliding():
-	#	var ground_y := ground_ray.get_collision_point().y
-	#	var gap: float = maxf(0.0, ground_y - ground_ray.global_position.y - 1.0)
-
-	#	moving_spike.position.y += min(step, gap)
-	#	falling = false
-	#	return
 
 	moving_spike.position.y += step
-
-# Needs to be linked to damage script
-#func _on_hitbox_entered(body: Node2D) -> void:
-#	if body.is_in_group("player"):
