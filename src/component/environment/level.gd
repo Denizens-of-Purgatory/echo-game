@@ -54,6 +54,11 @@ static func start_level(level: Level) -> void:
 	Game.apply_foreground_palette()
 	level.on_start.emit()
 	
+	if Game.camera:
+		var follow: CameraFollow = Component.get_component(Game.camera, CameraFollow)
+		if follow:
+			follow.teleport_to_target()
+		
 	print("Starting level: %s" % [level.level_title])
 
 signal on_start()

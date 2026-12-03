@@ -3,10 +3,14 @@ extends Node
 
 signal on_paused()
 signal on_resumed()
+signal on_cutscene_fade()
 
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
 @export var hero: Hero = null
+@export var cutscene_overlay: Control = null
+@export var cutscene_image: TextureRect = null
+@export var cutscene_fade_time: float = 1.0
 @export var default_foreground_palette: Palette = null
 @export var _foreground_palette: Palette = null
 
@@ -14,6 +18,8 @@ var elapsed_time: float = 0
 
 var current_level: Level = null
 var _is_paused: bool = false
+var _cutscene_fade_delta: float = 0
+var _cutscene_fading: float = 0
 
 var is_paused: bool:
 	get: return _is_paused
@@ -63,6 +69,22 @@ func _search_for_camera() -> void:
 		camera.reparent.call_deferred(get_tree().root)
 		print("Found camera")
 
+func _handle_cutscene_fade(delta: float) -> void:
+	_cutscene_fade_delta += _cutscene_fading * delta / cutscene_fade_time
+	if _cutscene_fade_delta >= 1:
+		_cutscene_fade_delta = 1
+		_cutscene_fading = 0
+		on_cutscene_fade.emit()
+	elif _cutscene_fade_delta <= 0:
+		_cutscene_fade_delta = 0
+		_cutscene_fading = 0
+		get_tree().paused = false
+	var fade := _cutscene_fade_delta * 2
+	var fade_a := clampf(fade, 0, 1)
+	music_player.audio_player.volume_linear = 1 - fade_a
+	cutscene_overlay.modulate.a = fade_a
+	cutscene_image.modulate.a = clampf(fade - 1, 0, 1)
+	
 func _ready() -> void:
 	if not hero: _search_for_hero()
 	if not camera: _search_for_camera()
@@ -78,6 +100,13 @@ func _ready() -> void:
 	print("Game manager ready")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _cutscene_fade_delta > 0:
+		if _cutscene_fade_delta >= 1:
+			if event.is_pressed() and event.is_action("ui_accept"):
+				fade_away_cutscene()
+				get_viewport().set_input_as_handled()
+		return
+		
 	if event.is_pressed() and event.is_action("pause_game"):
 		if is_paused: resume()
 		else: 
@@ -90,6 +119,25 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not _is_paused:
 		elapsed_time += delta
+	if _cutscene_fading != 0:
+		_handle_cutscene_fade(delta)
+
+func fade_to_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
+	cutscene_overlay.modulate.a = 0
+	cutscene_image.modulate.a = 0
+	cutscene_overlay.get_canvas_layer_node().visible = true
+	cutscene_image.texture = image
+	_cutscene_fading = 1
+	_cutscene_fade_delta = 0
+	if hard_cut:
+		_cutscene_fade_delta = 1
+	get_tree().paused = true
+
+func fade_away_cutscene() -> void:
+	cutscene_overlay.modulate.a = 1
+	cutscene_image.modulate.a = 1
+	_cutscene_fading = -1
+	_cutscene_fade_delta = 1
 
 func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
 	for layer in current_level.palette_gfx_foreground:

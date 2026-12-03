@@ -6,13 +6,16 @@
 [ext_resource type="Resource" uid="uid://d0tbw06wlj21i" path="res://obj/palettes/environment_gloomy.tres" id="2_gervb"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="3_f3wxv"]
 [ext_resource type="AudioStream" uid="uid://cou1iwaqcmls1" path="res://assets/sfx/music/011-MagicalCavern.ogg" id="3_mb25w"]
+[ext_resource type="Texture2D" uid="uid://bb4tkxh7t05rf" path="res://assets/cut_scenes/memory_background_2.png" id="7_i7ewc"]
 
-[node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero")]
+[node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero", "cutscene_overlay", "cutscene_image")]
 process_mode = 3
 script = ExtResource("1_y5a5f")
 music_player = NodePath("MusicPlayer")
 camera = NodePath("Camera")
 hero = NodePath("Hero")
+cutscene_overlay = NodePath("CanvasLayer/Control2")
+cutscene_image = NodePath("CanvasLayer/Control2/TextureRect")
 default_foreground_palette = ExtResource("2_gervb")
 _foreground_palette = ExtResource("2_gervb")
 metadata/_custom_type_script = "uid://dtyndql3krjbq"
@@ -30,3 +33,34 @@ parameters/looping = true
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("3_f3wxv")]
 
 [node name="Camera" parent="." unique_id=1135763348 instance=ExtResource("2_6d1hs")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818113622]
+visible = false
+
+[node name="Control2" type="Control" parent="CanvasLayer" unique_id=903542691]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="ColorRect" parent="CanvasLayer/Control2" unique_id=116007788]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control2" unique_id=2126225516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_i7ewc")
+expand_mode = 1
+stretch_mode = 5
