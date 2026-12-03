@@ -10,7 +10,6 @@ extends Area2D
 
 var _box: DialogueBox
 
-
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	if play_on_start:
