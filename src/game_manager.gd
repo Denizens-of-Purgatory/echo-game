@@ -10,9 +10,9 @@ signal on_resumed()
 @export var default_foreground_palette: Palette = null
 @export var _foreground_palette: Palette = null
 
-var current_level: Level = null
 var elapsed_time: float = 0
 
+var current_level: Level = null
 var _is_paused: bool = false
 
 var is_paused: bool:
@@ -80,7 +80,11 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_pressed() and event.is_action("pause_game"):
 		if is_paused: resume()
-		else: pause()
+		else: 
+			var hero_death: Death = Component.get_component(hero, Death)
+			if hero_death and hero_death.is_dead:
+				restart_level()
+			else: pause()
 		get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:
@@ -101,6 +105,22 @@ func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
 			swapper.apply_palette()
 		else:
 			swapper.ready.connect(swapper.apply_palette, CONNECT_ONE_SHOT)
+
+func restart_level() -> void:
+	
+	# revive hero
+	var hero_death: Death = Component.get_component(hero, Death)
+	if hero_death and hero_death.is_dead:
+		var health: Health = Component.get_component(hero, Health)
+		health.health = health.max_health
+	
+	# restart level
+	var level_node := load(current_level.entity.scene_file_path).instantiate() as Node2D
+	var level_reset: Level = Component.find_uninitialized_component(
+		level_node,
+		Level
+	)
+	Level.start_level(level_reset)
 
 func pause() -> void:
 	if _is_paused: return
