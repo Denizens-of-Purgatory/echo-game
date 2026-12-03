@@ -124,8 +124,7 @@ size = Vector2(16, 240)
 script = ExtResource("16_gi0yw")
 speaker_name = "Player"
 portrait = ExtResource("17_gi0yw")
-text = "It's pretty here.
-(Press Enter or Space to close)"
+text = "It's pretty here."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpvrv"]
@@ -145,7 +144,7 @@ metadata/_custom_type_script = "uid://b5jmmx24rix17"
 [sub_resource type="Resource" id="Resource_ppgp8"]
 script = ExtResource("16_gi0yw")
 portrait = ExtResource("17_gi0yw")
-text = "Where…am I?"
+text = "Where…am I? (Press Enter or Space to close)"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_vgd2u"]
