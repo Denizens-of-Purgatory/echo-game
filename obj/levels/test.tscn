@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="7_ta6hp"]
 [ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="9_ayf5q"]
 [ext_resource type="PackedScene" uid="uid://drviea7pl2hcg" path="res://obj/levels/level_01_remake.tscn" id="9_dasvw"]
-[ext_resource type="Texture2D" uid="uid://djkav42fv4osm" path="res://assets/cut_scenes/memory_background_1.png" id="10_xysrl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wg718"]
 size = Vector2(656, 64)
@@ -161,7 +160,6 @@ position = Vector2(176, 112)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("9_dasvw")
-cutscene = ExtResource("10_xysrl")
 
 [node name="Turret" parent="." unique_id=721404364 instance=ExtResource("9_ayf5q")]
 position = Vector2(-56, -128)

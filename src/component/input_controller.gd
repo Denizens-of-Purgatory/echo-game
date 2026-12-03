@@ -82,3 +82,7 @@ func is_action_pressed(action_id: StringName) -> bool:
 	if DialogueBox.is_active or death.is_dead:
 		return false
 	return action_pressed_map.get(action_id, false)
+
+func reset_input() -> void:
+	for key in action_pressed_map.keys():
+		action_pressed_map.set(key, false)

@@ -183,5 +183,9 @@ func resume() -> void:
 	
 	get_tree().paused = false
 	
+	var input: InputController = Component.get_component(hero, InputController)
+	if input: 
+		input.reset_input()
+	
 	_is_paused = false
 	on_resumed.emit()
