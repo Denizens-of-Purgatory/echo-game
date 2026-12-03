@@ -124,7 +124,8 @@ size = Vector2(16, 240)
 script = ExtResource("16_gi0yw")
 speaker_name = "Player"
 portrait = ExtResource("17_gi0yw")
-text = "It's pretty here."
+text = "It's pretty here.
+(Press Enter or Space to close)"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpvrv"]
@@ -139,6 +140,24 @@ metadata/_custom_type_script = "uid://b5jmmx24rix17"
 script = ExtResource("16_gi0yw")
 portrait = ExtResource("17_gi0yw")
 text = "This looks just like the caves by the forest!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ppgp8"]
+script = ExtResource("16_gi0yw")
+portrait = ExtResource("17_gi0yw")
+text = "Where…am I?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_vgd2u"]
+script = ExtResource("16_gi0yw")
+portrait = ExtResource("17_gi0yw")
+text = " How did I get here?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_seyuj"]
+script = ExtResource("16_gi0yw")
+portrait = ExtResource("17_gi0yw")
+text = "Ughhhh, my head."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [node name="Level01" type="Node2D" unique_id=1407107177]
@@ -595,6 +614,11 @@ position = Vector2(170, -126)
 scale = Vector2(1, 10.760002)
 shape = SubResource("RectangleShape2D_vpvrv")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="StartDialogue" type="Area2D" parent="DialogueStuff" unique_id=1223142860]
+script = ExtResource("15_vmsqx")
+lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_ppgp8"), SubResource("Resource_vgd2u"), SubResource("Resource_seyuj")])
+play_on_start = true
 
 [editable path="Ladder"]
 [editable path="NextLevelPortal"]
