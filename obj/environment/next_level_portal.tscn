@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnkw38y6lklqh" path="res://src/testing/render_collision.gd" id="1_nbnny"]
 [ext_resource type="Script" uid="uid://crs05eudy7qe5" path="res://src/component/environment/level_portal.gd" id="2_i7vxu"]
+[ext_resource type="Texture2D" uid="uid://djkav42fv4osm" path="res://assets/cut_scenes/memory_background_1.png" id="3_4epjj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vl63"]
 size = Vector2(16, 16)
@@ -22,5 +23,6 @@ metadata/_custom_type_script = "uid://bnkw38y6lklqh"
 
 [node name="LevelPortal" type="Node" parent="." unique_id=399445750 node_paths=PackedStringArray("_entity")]
 script = ExtResource("2_i7vxu")
+cutscene = ExtResource("3_4epjj")
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://crs05eudy7qe5"

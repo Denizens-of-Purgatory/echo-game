@@ -15,6 +15,7 @@ var movement: Movement = null
 var jumping: GroundJump = null
 var dash: Dash = null
 var ladder_user: LadderUser = null
+var death: Death = null
 
 var last_horizontal_facing_direction: float = 1
 var action_ids: Array[StringName] = []
@@ -34,6 +35,7 @@ func _ready() -> void:
 	jumping = Component.get_component(entity, GroundJump)
 	dash = Component.get_component(entity, Dash)
 	ladder_user = Component.get_component(entity, LadderUser)
+	death = Component.get_component(entity, Death)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_type():
@@ -77,6 +79,10 @@ func _process(_delta: float) -> void:
 		dash.dash(last_horizontal_facing_direction)
 
 func is_action_pressed(action_id: StringName) -> bool:
-	if DialogueBox.is_active:
+	if DialogueBox.is_active or death.is_dead:
 		return false
 	return action_pressed_map.get(action_id, false)
+
+func reset_input() -> void:
+	for key in action_pressed_map.keys():
+		action_pressed_map.set(key, false)

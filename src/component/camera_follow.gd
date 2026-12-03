@@ -49,3 +49,10 @@ func get_target_position() -> Vector2:
 			signf(_last_move_dir.y) * look_distance_vertical,
 		)
 	return target.global_position + offset
+
+func teleport_to_target() -> void:
+	if not target: return
+	camera.global_position = target.global_position
+	_prev_pos = target.global_position
+	_curr_pos = target.global_position
+	_last_move_dir = Vector2.ZERO

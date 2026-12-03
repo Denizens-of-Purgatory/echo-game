@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="9_5gfpu"]
 [ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_jpuau"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="11_0si1q"]
+[ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="14_j5v0q"]
+[ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="15_62ley"]
+[ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_pwflc"]
+[ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4w6c"]
 texture = ExtResource("1_dm24t")
@@ -38,6 +42,52 @@ texture = ExtResource("1_dm24t")
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_k4w6c")
+
+[sub_resource type="Resource" id="Resource_gi0yw"]
+script = ExtResource("16_pwflc")
+speaker_name = "Player"
+portrait = ExtResource("17_5ir2u")
+text = "It's pretty here."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43fuj"]
+
+[sub_resource type="Resource" id="Resource_q1lhj"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "Oookkk, that's not good."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ue1g4"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "This looks just like the caves by the forest!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_qaoqi"]
+script = ExtResource("16_pwflc")
+text = "Do not worry about the ground."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_73cio"]
+script = ExtResource("16_pwflc")
+text = "It requires..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_aaq4r"]
+script = ExtResource("16_pwflc")
+text = "Nourishment."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_j5v0q"]
+script = ExtResource("16_pwflc")
+text = "Run..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_62ley"]
+script = ExtResource("16_pwflc")
+text = "If you can."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [node name="Level04" type="Node2D" unique_id=1407107177]
 
@@ -267,5 +317,50 @@ position = Vector2(197, -2083)
 
 [node name="FallingPlatform2" parent="." unique_id=1505596731 instance=ExtResource("5_brbom")]
 position = Vector2(93, -2215)
+
+[node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=2100025551]
+
+[node name="DialogueBox" parent="DialogueStuff" unique_id=605392501 instance=ExtResource("14_j5v0q")]
+
+[node name="DialogueTrigger1" type="Area2D" parent="DialogueStuff" unique_id=208515463]
+position = Vector2(1008, -60)
+collision_mask = 8
+script = ExtResource("15_62ley")
+lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_gi0yw")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=7287079]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=1131814789]
+position = Vector2(1368, 181)
+collision_mask = 8
+script = ExtResource("15_62ley")
+lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_q1lhj")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger2" unique_id=937894840]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger3" type="Area2D" parent="DialogueStuff" unique_id=1015605080]
+position = Vector2(1505, -199)
+collision_mask = 8
+script = ExtResource("15_62ley")
+lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_ue1g4")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger3" unique_id=374813852]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="StartDialogue" type="Area2D" parent="DialogueStuff" unique_id=1322801687]
+script = ExtResource("15_62ley")
+lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
+play_on_start = true
 
 [editable path="Level/NextLevelPortal"]
