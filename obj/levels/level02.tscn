@@ -59,6 +59,24 @@ _bundled = {
 "version": 3
 }
 
+[sub_resource type="Resource" id="Resource_tgg22"]
+script = ExtResource("16_6qm26")
+portrait = ExtResource("17_w1up3")
+text = "Rue found a new spell book."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_6qm26"]
+script = ExtResource("16_6qm26")
+portrait = ExtResource("17_w1up3")
+text = "I don't know from where."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_w1up3"]
+script = ExtResource("16_6qm26")
+portrait = ExtResource("17_w1up3")
+text = "Just that it looked reeeeaaaallly old."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
 [sub_resource type="Resource" id="Resource_y4scn"]
 script = ExtResource("16_6qm26")
 portrait = ExtResource("17_w1up3")
@@ -265,6 +283,7 @@ position = Vector2(2231, -160)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = SubResource("PackedScene_uafy8")
+cutscene_lines = Array[ExtResource("16_6qm26")]([SubResource("Resource_tgg22"), SubResource("Resource_6qm26"), SubResource("Resource_w1up3")])
 
 [node name="Background" type="Node2D" parent="." unique_id=1999621843]
 z_index = -100
