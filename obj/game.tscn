@@ -34,6 +34,9 @@ parameters/looping = true
 
 [node name="Camera" parent="." unique_id=1135763348 instance=ExtResource("2_6d1hs")]
 
+[node name="CameraFollow" parent="Camera" index="0" unique_id=1054728124 node_paths=PackedStringArray("target")]
+target = NodePath("../../Hero")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818113622]
 visible = false
 
@@ -64,3 +67,5 @@ grow_vertical = 2
 texture = ExtResource("7_i7ewc")
 expand_mode = 1
 stretch_mode = 5
+
+[editable path="Camera"]

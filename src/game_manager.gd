@@ -4,6 +4,7 @@ extends Node
 signal on_paused()
 signal on_resumed()
 signal on_cutscene_fade()
+signal on_accept_pressed()
 
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
@@ -79,12 +80,18 @@ func _handle_cutscene_fade(delta: float) -> void:
 		_cutscene_fade_delta = 0
 		_cutscene_fading = 0
 		get_tree().paused = false
+	
+	if _cutscene_fading < 0:
+		if _cutscene_fade_delta <= 0.5:
+			if get_tree().paused:
+				get_tree().paused = false
+	
 	var fade := _cutscene_fade_delta * 2
 	var fade_a := clampf(fade, 0, 1)
 	music_player.audio_player.volume_linear = 1 - fade_a
 	cutscene_overlay.modulate.a = fade_a
 	cutscene_image.modulate.a = clampf(fade - 1, 0, 1)
-	
+
 func _ready() -> void:
 	if not hero: _search_for_hero()
 	if not camera: _search_for_camera()
@@ -100,13 +107,8 @@ func _ready() -> void:
 	print("Game manager ready")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _cutscene_fade_delta > 0:
-		if _cutscene_fade_delta >= 1:
-			if event.is_pressed() and event.is_action("ui_accept"):
-				fade_away_cutscene()
-				get_viewport().set_input_as_handled()
-		return
-		
+	if event.is_pressed() and event.is_action("ui_accept"):
+		on_accept_pressed.emit()
 	if event.is_pressed() and event.is_action("pause_game"):
 		if is_paused: resume()
 		else: 
