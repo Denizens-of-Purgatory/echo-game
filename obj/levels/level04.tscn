@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="2_brbom"]
 [ext_resource type="Resource" uid="uid://bqajkw2j5v72p" path="res://obj/palettes/fg_bright.tres" id="2_pwflc"]
 [ext_resource type="Resource" uid="uid://bnydqm3uf0m51" path="res://obj/palettes/bg_bright.tres" id="3_5ir2u"]
+[ext_resource type="Texture2D" uid="uid://clcrflkfe5jwh" path="res://assets/cut_scenes/memory_background_5.png" id="4_62ley"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="4_brbom"]
 [ext_resource type="TileSet" uid="uid://ca14ngvxccm24" path="res://tileset_2.tres" id="4_j5v0q"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="5_4qcmg"]
@@ -21,6 +22,12 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_pwflc"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="18_62ley"]
+
+[sub_resource type="Resource" id="Resource_5ir2u"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "But, was she really my friend?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_gi0yw"]
 script = ExtResource("16_pwflc")
@@ -119,6 +126,11 @@ metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
 
 [node name="NextLevelPortal" parent="Level" unique_id=1976154138 instance=ExtResource("2_brbom")]
 position = Vector2(258, -2361)
+
+[node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
+cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
+cutscene_hard_transition = true
+cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_5ir2u")])
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
@@ -430,3 +442,5 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
 play_on_start = true
+
+[editable path="Level/NextLevelPortal"]

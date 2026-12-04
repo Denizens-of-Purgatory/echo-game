@@ -246,10 +246,7 @@ scale = Vector2(1.0158606, 1)
 position = Vector2(-1715, 102)
 
 [node name="NextLevelPortal" parent="." unique_id=1976154138 instance=ExtResource("6_ir0lw")]
-position = Vector2(768, 112)
-
-[node name="PortalCollision" parent="NextLevelPortal" index="0" unique_id=1329169192]
-position = Vector2(2231, -160)
+position = Vector2(2992, -48)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("10_w83n5")
