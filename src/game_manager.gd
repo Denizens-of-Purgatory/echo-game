@@ -192,7 +192,7 @@ func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
 			swapper.apply_palette()
 		else:
 			swapper.ready.connect(swapper.apply_palette, CONNECT_ONE_SHOT)
-			
+
 func apply_background_palette(palette: Palette = background_palette) -> void:
 	for layer in current_level.palette_gfx_background:
 		var swapper := Component.get_component(layer, PaletteSwapper) as PaletteSwapper
