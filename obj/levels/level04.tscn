@@ -328,7 +328,7 @@ position = Vector2(518, -1853)
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_brbom")]
 texture_filter = 0
-position = Vector2(8, -4105)
+position = Vector2(-64, 88)
 
 [node name="MovingSpike" parent="." unique_id=1568237752 instance=ExtResource("7_n1co1")]
 position = Vector2(6, -649)
