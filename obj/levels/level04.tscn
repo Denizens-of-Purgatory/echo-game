@@ -226,10 +226,10 @@ position = Vector2(-379, -2315)
 gravity_scale = 0.0
 
 [node name="FallSpike4" parent="Terrain" unique_id=845333768 instance=ExtResource("7_n1co1")]
-position = Vector2(-66, -2614)
+position = Vector2(-48, -2679)
 
 [node name="FallSpike5" parent="Terrain" unique_id=1307133209 instance=ExtResource("7_n1co1")]
-position = Vector2(13, -2615)
+position = Vector2(31, -2680)
 
 [node name="Spikes" parent="Terrain" unique_id=20091395 instance=ExtResource("5_6tf60")]
 position = Vector2(-376, -1168)
