@@ -26,6 +26,8 @@
 [ext_resource type="AudioStream" uid="uid://dx148vfphvurk" path="res://assets/sfx/gameplay/footstep5.wav" id="8_5in8y"]
 [ext_resource type="Script" uid="uid://bkiex56ji6k26" path="res://src/component/movement/platform_dropthrough.gd" id="8_5qfj1"]
 [ext_resource type="Script" uid="uid://7kmhc7hktvem" path="res://src/component/damage/death.gd" id="10_cslia"]
+[ext_resource type="AudioStream" uid="uid://b00cjt8gssvbi" path="res://assets/sfx/gameplay/jump_ground.wav" id="11_7q68b"]
+[ext_resource type="AudioStream" uid="uid://b5hraman7dams" path="res://assets/sfx/gameplay/ground_landing.wav" id="12_1ywol"]
 [ext_resource type="Script" uid="uid://wmdt362ndsil" path="res://src/component/movement/slippery.gd" id="14_l3e5e"]
 [ext_resource type="Script" uid="uid://dv5t3a5n8iuhd" path="res://src/component/melee_attack.gd" id="14_ytrcm"]
 [ext_resource type="Script" uid="uid://jmux6linguce" path="res://src/component/projectile_attack.gd" id="16_0grmx"]
@@ -2192,13 +2194,15 @@ gfx_root = NodePath("..")
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://ccbu8shwwhldg"
 
-[node name="HeroSfx" type="Node" parent="." unique_id=469168052 node_paths=PackedStringArray("footstep_stream", "hurt_stream", "death_stream", "jump_stream", "dash_stream", "_entity")]
+[node name="HeroSfx" type="Node" parent="." unique_id=469168052 node_paths=PackedStringArray("footstep_stream", "hurt_stream", "death_stream", "jump_stream", "ground_jump_stream", "dash_stream", "ground_impact_stream", "_entity")]
 script = ExtResource("2_xff1e")
 footstep_stream = NodePath("Footsteps")
 hurt_stream = NodePath("Hurt")
 death_stream = NodePath("Death")
-jump_stream = NodePath("Jump")
-dash_stream = NodePath("Jump")
+jump_stream = NodePath("AirJump")
+ground_jump_stream = NodePath("GroundJump")
+dash_stream = NodePath("AirJump")
+ground_impact_stream = NodePath("GroundLanding")
 footstep_interval = 0.3
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://60ewolyrdeju"
@@ -2206,7 +2210,14 @@ metadata/_custom_type_script = "uid://60ewolyrdeju"
 [node name="Footsteps" type="AudioStreamPlayer" parent="HeroSfx" unique_id=522852468]
 stream = SubResource("AudioStreamRandomizer_78xu5")
 
-[node name="Jump" type="AudioStreamPlayer" parent="HeroSfx" unique_id=14669107]
+[node name="GroundJump" type="AudioStreamPlayer" parent="HeroSfx" unique_id=14669107]
+stream = ExtResource("11_7q68b")
+
+[node name="GroundLanding" type="AudioStreamPlayer" parent="HeroSfx" unique_id=1047002357]
+stream = ExtResource("12_1ywol")
+volume_db = -5.0
+
+[node name="AirJump" type="AudioStreamPlayer" parent="HeroSfx" unique_id=339166816]
 stream = ExtResource("3_ofcbm")
 
 [node name="Hurt" type="AudioStreamPlayer" parent="HeroSfx" unique_id=574617530]

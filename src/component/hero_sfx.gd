@@ -5,7 +5,9 @@ extends Component
 @export var hurt_stream: AudioStreamPlayer = null
 @export var death_stream: AudioStreamPlayer = null
 @export var jump_stream: AudioStreamPlayer = null
+@export var ground_jump_stream: AudioStreamPlayer = null
 @export var dash_stream: AudioStreamPlayer = null
+@export var ground_impact_stream: AudioStreamPlayer = null
 @export var footstep_interval: float = 0.5
 
 var _playing_footsteps: bool = false
@@ -46,6 +48,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_handle_footsteps(delta)
+	if ground_detection:
+		if not ground_detection.was_on_ground():
+			if ground_detection.is_on_ground():
+				play_ground_impact()
 
 func _handle_footsteps(delta: float) -> void:
 	if movement_vector and ground_detection:
@@ -59,11 +65,26 @@ func _handle_footsteps(delta: float) -> void:
 		_playing_footsteps = false
 		_footstep_wait = footstep_interval
 
+func play_ground_impact() -> void:
+	if death.is_dead: return
+	ground_impact_stream.play()
+
 func play_footsteps() -> void:
 	if death.is_dead: return
 	_playing_footsteps = true
 
 func play_jump() -> void:
+	if death.is_dead: return
+	if ground_detection.is_on_ground() or ground_detection.was_on_ground():
+		play_ground_jump()
+	else:
+		play_air_jump()
+
+func play_ground_jump() -> void:
+	if death.is_dead: return
+	ground_jump_stream.play(0)
+
+func play_air_jump() -> void:
 	if death.is_dead: return
 	jump_stream.play(0)
 

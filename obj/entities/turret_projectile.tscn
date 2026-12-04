@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://842dtvcq7yaj" path="res://src/component/movement/movement_vector.gd" id="1_oghek"]
 [ext_resource type="Script" uid="uid://bdhislghpkh3c" path="res://src/component/damage/contact_damage.gd" id="2_fkk10"]
 [ext_resource type="Script" uid="uid://cnin4anp1s1h2" path="res://src/component/projectile.gd" id="3_2ghvv"]
-[ext_resource type="Script" uid="uid://bnkw38y6lklqh" path="res://src/testing/render_collision.gd" id="4_3wpo3"]
+[ext_resource type="Texture2D" uid="uid://cbsb3jkb21l5u" path="res://assets/projectiles/enemy-projectile.png" id="4_oghek"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8sws2"]
 radius = 8.0
@@ -40,7 +40,5 @@ collision_mask = 9
 shape = SubResource("CircleShape2D_8sws2")
 debug_color = Color(0.963381, 0, 0.504177, 0.41960785)
 
-[node name="RenderCollision" type="Node" parent="Collision" unique_id=1146422038]
-script = ExtResource("4_3wpo3")
-fill_color = Color(0.89028096, 0, 0.32295737, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2087438932]
+texture = ExtResource("4_oghek")
