@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cn3a6o2142wor" path="res://src/level/fall_spike.gd" id="1_8dva6"]
 [ext_resource type="Script" uid="uid://bdhislghpkh3c" path="res://src/component/damage/contact_damage.gd" id="2_cxfb8"]
 [ext_resource type="Texture2D" uid="uid://d351njv1dk4vo" path="res://assets/Obstacles/Spikes/Spike_tiles.png" id="3_j0upe"]
+[ext_resource type="AudioStream" uid="uid://d14om3hetuq0o" path="res://assets/sfx/gameplay/spike_fall.wav" id="4_cxfb8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ib2y"]
 size = Vector2(128, 456)
@@ -10,9 +11,13 @@ size = Vector2(128, 456)
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_j0upe"]
 points = PackedVector2Array(-24, -24, 24, -24, 0, 48)
 
-[node name="FallSpike" type="Node2D" unique_id=1624905487]
+[node name="FallSpike" type="Node2D" unique_id=1624905487 node_paths=PackedStringArray("audio_player")]
 use_parent_material = true
 script = ExtResource("1_8dva6")
+audio_player = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1970595227]
+stream = ExtResource("4_cxfb8")
 
 [node name="TriggerArea" type="Area2D" parent="." unique_id=1608996738]
 unique_name_in_owner = true

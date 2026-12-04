@@ -11,6 +11,9 @@ extends StaticBody2D
 @export var rumble_duration: float = 1.5
 @export var rumble_strength: float = 2.0
 
+@export var cracking_audio: AudioStreamPlayer = null
+@export var breaking_audio: AudioStreamPlayer = null
+
 @onready var tiles: TileMapLayer = $TileMapLayer
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var trigger: Area2D = $TopTrigger
@@ -59,6 +62,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 		return
 
 	# Start rumbling
+	cracking_audio.play()
 	if shake_time > 0:
 		rumbling = true
 
@@ -72,6 +76,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 	tiles.position = original_tile_position
 
 	# Hide platform and disable collision
+	breaking_audio.play()
 	tiles.hide()
 	collision.set_deferred("disabled", true)
 
