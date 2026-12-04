@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="9_qdv2h"]
 [ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_x4a2p"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="11_ylfu5"]
+[ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="13_dpo86"]
+[ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="14_eulkt"]
+[ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="15_x4a2p"]
+[ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="16_ylfu5"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhhig"]
 load_path = "res://.godot/imported/Walls.png-47dea1c61f599cb67000e4afdbcf6833.ctex"
@@ -90,6 +94,62 @@ texture = ExtResource("3_qdv2h")
 physics_layer_0/collision_layer = 255
 sources/0 = SubResource("TileSetAtlasSource_k4w6c")
 sources/2 = SubResource("TileSetAtlasSource_dpo86")
+
+[sub_resource type="Resource" id="Resource_x4a2p"]
+script = ExtResource("13_dpo86")
+portrait = ExtResource("14_eulkt")
+text = "Rue said the spell would create butterflies made of light."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ylfu5"]
+script = ExtResource("13_dpo86")
+portrait = ExtResource("14_eulkt")
+text = "I just had to stand in a specific...spot."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_a1i2d"]
+script = ExtResource("13_dpo86")
+text = "She sent you here, to be safe."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_xxc55"]
+script = ExtResource("13_dpo86")
+text = "Stay."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_e4uej"]
+script = ExtResource("13_dpo86")
+portrait = ExtResource("14_eulkt")
+text = "How much farther?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_c2lx2"]
+script = ExtResource("13_dpo86")
+text = "Why the rush? Enjoy the world around you."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tc1n2"]
+
+[sub_resource type="Resource" id="Resource_60hb2"]
+script = ExtResource("13_dpo86")
+portrait = ExtResource("14_eulkt")
+text = "I don't like this. I don't like this."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_odhbt"]
+script = ExtResource("13_dpo86")
+text = "You should rest. You look tired..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ajg2s"]
+script = ExtResource("13_dpo86")
+text = "Why are you trying to escape? This isn't a bad place."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_1xdt5"]
+script = ExtResource("13_dpo86")
+text = "EVERYTHING IS TRYING TO KILL ME!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [node name="Level03" type="Node2D" unique_id=1407107177]
 
@@ -329,10 +389,53 @@ position = Vector2(3911, -139)
 [node name="PortalCollision" parent="NextLevelPortal" index="0" unique_id=1329169192]
 position = Vector2(-229, -1808)
 
+[node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
+cutscene_lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_x4a2p"), SubResource("Resource_ylfu5"), SubResource("Resource_a1i2d"), SubResource("Resource_xxc55")])
+
 [node name="Crawler3" parent="." unique_id=1310615204 instance=ExtResource("7_dpo86")]
 position = Vector2(2614, -104)
 
 [node name="FallSpike" parent="." unique_id=770115646 instance=ExtResource("6_qdv2h")]
 position = Vector2(3179, -264)
+
+[node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=1190350877]
+
+[node name="DialogueBox" parent="DialogueStuff" unique_id=605392501 instance=ExtResource("15_x4a2p")]
+
+[node name="DialogueTrigger1" type="Area2D" parent="DialogueStuff" unique_id=452144276]
+position = Vector2(-321, 229)
+collision_mask = 8
+script = ExtResource("16_ylfu5")
+lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_e4uej"), SubResource("Resource_c2lx2")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=518135704]
+position = Vector2(109, -268)
+scale = Vector2(1, 24.720001)
+shape = SubResource("RectangleShape2D_tc1n2")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=2128820637]
+position = Vector2(2075, 61)
+collision_mask = 8
+script = ExtResource("16_ylfu5")
+lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_60hb2"), SubResource("Resource_odhbt")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger2" unique_id=314417388]
+position = Vector2(170, -126)
+scale = Vector2(1, 40.92)
+shape = SubResource("RectangleShape2D_tc1n2")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger3" type="Area2D" parent="DialogueStuff" unique_id=527436225]
+position = Vector2(3523, 64)
+collision_mask = 8
+script = ExtResource("16_ylfu5")
+lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_ajg2s"), SubResource("Resource_1xdt5")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger3" unique_id=1894727428]
+position = Vector2(170, -126)
+scale = Vector2(1, 40.92)
+shape = SubResource("RectangleShape2D_tc1n2")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [editable path="NextLevelPortal"]

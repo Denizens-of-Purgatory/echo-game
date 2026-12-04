@@ -571,7 +571,7 @@ position = Vector2(1394, -275)
 position = Vector2(1177, -275)
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("7_vmsqx")]
-position = Vector2(-64, 64)
+position = Vector2(1416, -705)
 
 [node name="Ladder" parent="." unique_id=191418472 instance=ExtResource("8_gi0yw")]
 position = Vector2(1536, -72)

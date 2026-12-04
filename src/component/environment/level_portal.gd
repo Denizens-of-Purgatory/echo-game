@@ -24,6 +24,7 @@ func _on_cutscene_shown() -> void:
 		box.start(cutscene_lines.map(func(l): return {"portrait": l.portrait, "text": l.text}))
 		await box.dialogue_finished
 	_goto_next_level()
+	Game.fade_away_cutscene()
 
 func _goto_next_level() -> void:
 	var level := Level.load_level(next_level_scene)
