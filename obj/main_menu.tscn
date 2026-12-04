@@ -2,13 +2,32 @@
 
 [ext_resource type="Script" uid="uid://bh7ebb11clbve" path="res://main_menu.gd" id="1_4qqvx"]
 [ext_resource type="Texture2D" uid="uid://bhybgoaw1sjhm" path="res://assets/title_screen/title_screen.png" id="2_kn7a1"]
+[ext_resource type="Texture2D" uid="uid://cj6yxr6hxs61v" path="res://assets/cut_scenes/cold-open-2.png" id="3_nss8t"]
+[ext_resource type="Texture2D" uid="uid://d26kk2reg7m4j" path="res://assets/cut_scenes/cold-open-1.png" id="4_lbu8c"]
+[ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="5_xn1lm"]
+[ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="6_ydx2c"]
+[ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="7_lbu8c"]
+[ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="8_xn1lm"]
+
+[sub_resource type="Resource" id="Resource_xn1lm"]
+script = ExtResource("7_lbu8c")
+portrait = ExtResource("8_xn1lm")
+text = "[i]Gasp![/i]
+"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ydx2c"]
+script = ExtResource("7_lbu8c")
+portrait = ExtResource("8_xn1lm")
+text = "My eye!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [node name="MainMenu" type="Node2D" unique_id=98253177]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1133452011]
+[node name="Back" type="CanvasLayer" parent="." unique_id=1133452011]
 layer = 100
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=911174123]
+[node name="Control" type="Control" parent="Back" unique_id=911174123]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qqvx")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1941873189]
+[node name="ColorRect" type="ColorRect" parent="Back/Control" unique_id=1941873189]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=1793288201]
+[node name="Background" type="TextureRect" parent="Back/Control" unique_id=1793288201]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -39,7 +58,7 @@ texture = ExtResource("2_kn7a1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/Control" unique_id=715341871]
+[node name="PlayButton" type="Button" parent="Back/Control" unique_id=715341871]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -54,3 +73,36 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
+
+[node name="Cutscene" type="CanvasLayer" parent="." unique_id=1570186660]
+unique_name_in_owner = true
+
+[node name="EyesOpen" type="TextureRect" parent="Cutscene" unique_id=2132252209]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_nss8t")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EyesClosed" type="TextureRect" parent="Cutscene" unique_id=1280930286]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lbu8c")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueBox" parent="Cutscene" unique_id=605392501 instance=ExtResource("5_xn1lm")]
+unique_name_in_owner = true
+
+[node name="Intro" type="Area2D" parent="Cutscene/DialogueBox" unique_id=723397568]
+unique_name_in_owner = true
+script = ExtResource("6_ydx2c")
+lines = Array[ExtResource("7_lbu8c")]([SubResource("Resource_xn1lm"), SubResource("Resource_ydx2c")])
