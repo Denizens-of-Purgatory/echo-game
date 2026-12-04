@@ -1,7 +1,5 @@
 [gd_scene format=4 uid="uid://cu3l6p46u0jvq"]
 
-[ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="2_brbom"]
-[ext_resource type="PackedScene" uid="uid://cicbnf48qf6f" path="res://obj/levels/level03.tscn" id="3_jpuau"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="4_brbom"]
 [ext_resource type="TileSet" uid="uid://ca14ngvxccm24" path="res://tileset_2.tres" id="4_j5v0q"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="5_4qcmg"]
@@ -72,15 +70,6 @@ level_title = "Fourth Level"
 spawn_point = NodePath("../Hero")
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
-
-[node name="NextLevelPortal" parent="Level" unique_id=1976154138 instance=ExtResource("2_brbom")]
-position = Vector2(258, -2361)
-
-[node name="PortalCollision" parent="Level/NextLevelPortal" index="0" unique_id=1329169192]
-position = Vector2(-229, -1808)
-
-[node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
-next_level_scene = ExtResource("3_jpuau")
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
@@ -379,5 +368,3 @@ play_on_start = true
 
 [node name="FallingPlatform3" parent="." unique_id=341757533 instance=ExtResource("5_brbom")]
 position = Vector2(-500, -1878)
-
-[editable path="Level/NextLevelPortal"]
