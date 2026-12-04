@@ -33,4 +33,8 @@ Project
 
 ## Credit
 
+All source code and assets not listed below were made by the development team
+
+- [godot game engine](https://godotengine.org/)
 - [pixel sprite player template](https://deadrevolver.itch.io/pixel-prototype-player-sprites)
+- [thunder sound effect](https://opengameart.org/content/rockbreaking)

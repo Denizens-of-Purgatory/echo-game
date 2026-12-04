@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cxfmyy631abfr"]
 
 [ext_resource type="Script" uid="uid://bekksh8m32kba" path="res://src/level/falling_platform.gd" id="1_n8rnf"]
+[ext_resource type="AudioStream" uid="uid://bxe4b55kb0drq" path="res://assets/sfx/gameplay/ground_cracking.wav" id="2_2egsa"]
 [ext_resource type="Texture2D" uid="uid://bp0lv2vbf7o5e" path="res://assets/gfx/tileset_2.png" id="2_n8rnf"]
+[ext_resource type="AudioStream" uid="uid://cq7sy3c5uxya2" path="res://assets/sfx/gameplay/ground_break.wav" id="3_rpp82"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2egsa"]
 texture = ExtResource("2_n8rnf")
@@ -62,11 +64,19 @@ size = Vector2(48, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n8rnf"]
 size = Vector2(48, 6.5)
 
-[node name="FallingPlatform" type="StaticBody2D" unique_id=1634158947]
+[node name="FallingPlatform" type="StaticBody2D" unique_id=1634158947 node_paths=PackedStringArray("cracking_audio", "breaking_audio")]
 use_parent_material = true
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_n8rnf")
+cracking_audio = NodePath("Cracking")
+breaking_audio = NodePath("Breaking")
+
+[node name="Cracking" type="AudioStreamPlayer" parent="." unique_id=735163389]
+stream = ExtResource("2_2egsa")
+
+[node name="Breaking" type="AudioStreamPlayer" parent="." unique_id=952812277]
+stream = ExtResource("3_rpp82")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=583571]
 use_parent_material = true

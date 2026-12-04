@@ -4,6 +4,7 @@ extends Node2D
 @export var fall_speed: float = 450.0
 @export var warning_delay: float = 0.35
 @export var max_fall_distance: float = 3000
+@export var audio_player: AudioStreamPlayer = null
 
 @onready var trigger: Area2D = $TriggerArea
 @onready var moving_spike: Node2D = $MovingSpike
@@ -43,6 +44,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 	if not is_inside_tree():
 		return
 
+	audio_player.play()
 	falling = true
 
 
