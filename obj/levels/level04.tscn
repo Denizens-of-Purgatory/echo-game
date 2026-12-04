@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="7_5gfpu"]
 [ext_resource type="PackedScene" uid="uid://bopgqfppcaj0o" path="res://obj/actors/crawler.tscn" id="7_6tf60"]
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="7_n1co1"]
+[ext_resource type="Texture2D" uid="uid://pds6ckqk05mr" path="res://assets/Obstacles/Spikes/4 Conjoined Spikes.png" id="8_h5i66"]
 [ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="9_5gfpu"]
 [ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_jpuau"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="11_0si1q"]
@@ -296,6 +297,10 @@ position = Vector2(570, -1480)
 [node name="Crawler7" parent="Terrain" unique_id=1297361524 instance=ExtResource("7_6tf60")]
 position = Vector2(518, -1853)
 
+[node name="4ConjoinedSpikes" type="Sprite2D" parent="Terrain" unique_id=960538083]
+position = Vector2(-8, -2670)
+texture = ExtResource("8_h5i66")
+
 [node name="Camera" type="Camera2D" parent="." unique_id=1127553788]
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_brbom")]
@@ -399,5 +404,5 @@ script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
 play_on_start = true
 
-[node name="FallingPlatform3" parent="." unique_id=341757533 instance=ExtResource("5_brbom")]
+[node name="FallingPlatform4" parent="." unique_id=1339523737 instance=ExtResource("5_brbom")]
 position = Vector2(-500, -1878)

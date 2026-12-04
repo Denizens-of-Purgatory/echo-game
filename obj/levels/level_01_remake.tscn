@@ -432,7 +432,7 @@ position = Vector2(961, 242)
 position = Vector2(1007, 242)
 
 [node name="spikes7" parent="Terrain/Hazards" unique_id=220084662 instance=ExtResource("5_5yem7")]
-position = Vector2(1028, 240)
+position = Vector2(1028, 242)
 
 [node name="MovingSpike" parent="Terrain/Hazards" unique_id=1367459856 instance=ExtResource("3_alc5w")]
 position = Vector2(1628, -138)
@@ -474,10 +474,7 @@ position = Vector2(506, 241)
 position = Vector2(553, 241)
 
 [node name="spikes18" parent="Terrain/Hazards" unique_id=1925703371 instance=ExtResource("5_5yem7")]
-position = Vector2(600, 240)
-
-[node name="spikes19" parent="Terrain/Hazards" unique_id=1513719096 instance=ExtResource("5_5yem7")]
-position = Vector2(628, 240)
+position = Vector2(601, 241)
 
 [node name="IndividualSpike3" type="Sprite2D" parent="Terrain/Hazards" unique_id=940703678]
 position = Vector2(927, -115)
@@ -559,6 +556,9 @@ position = Vector2(1410, 339)
 
 [node name="spikes24" parent="Terrain/Hazards" unique_id=1841821113 instance=ExtResource("5_5yem7")]
 position = Vector2(1448, 338)
+
+[node name="Spikes" parent="Terrain/Hazards" unique_id=831543290 instance=ExtResource("5_5yem7")]
+position = Vector2(623, 241)
 
 [node name="FallingPlatform" parent="Terrain" unique_id=892517272 instance=ExtResource("6_sp48m")]
 position = Vector2(894, 166)
