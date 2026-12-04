@@ -1,7 +1,6 @@
-[gd_scene format=3 uid="uid://bopgqfppcaj0o"]
+[gd_scene format=4 uid="uid://bopgqfppcaj0o"]
 
 [ext_resource type="Script" uid="uid://dotxd3ydru4qa" path="res://src/actor/actor.gd" id="1_aqwts"]
-[ext_resource type="Script" uid="uid://bnkw38y6lklqh" path="res://src/testing/render_collision.gd" id="2_qr7nc"]
 [ext_resource type="Script" uid="uid://e1fyl8sa5y8g" path="res://src/component/damage/damageable.gd" id="3_0aawm"]
 [ext_resource type="Script" uid="uid://7kmhc7hktvem" path="res://src/component/damage/death.gd" id="4_hrqb5"]
 [ext_resource type="Script" uid="uid://k0lbiimg07hk" path="res://src/component/movement/ground_movement.gd" id="5_pptw8"]
@@ -13,6 +12,42 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_5vl63"]
 radius = 8.0
 
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_ntdg2"]
+_data = PackedByteArray("AAADAAUAAAABAAAAIAAAACAAAADIAAAAUklGRsAAAABXRUJQVlA4TLQAAAAvH8AHECcgJCA0u/zf4ZOQgBBtt8JUgQChwKD/AAcCgiL/RwuA+q8CBAeJJElSwbaB3FawDrbpEdAw69/UfMcpiOj/BGjzy+wmqTK7SdWc6FKlk10qB8LUHEipMV5KgJB84b97Fs9gcuAe2CFMCdxhaosXYJWLbjXpVjlcqhzCPh9C5QNXm13vwpnGy0x/WC2/veak7ZQDudMAwlblA9dRX+mofvCcNE4SuONbJWP0lU+I3wE=")
+size_override = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa6jp"]
+atlas = SubResource("PortableCompressedTexture2D_ntdg2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flkio"]
+atlas = SubResource("PortableCompressedTexture2D_ntdg2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md7ba"]
+atlas = SubResource("PortableCompressedTexture2D_ntdg2")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_upght"]
+animations = [{
+"frames": [{
+"duration": 1.75,
+"texture": SubResource("AtlasTexture_wa6jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flkio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wa6jp")
+}, {
+"duration": 1.75,
+"texture": SubResource("AtlasTexture_md7ba")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Crawler" type="RigidBody2D" unique_id=123628031]
 collision_layer = 8
 collision_mask = 7
@@ -21,11 +56,6 @@ lock_rotation = true
 script = ExtResource("1_aqwts")
 title = "Crawler"
 metadata/_custom_type_script = "uid://dotxd3ydru4qa"
-
-[node name="RenderCollision" type="Node" parent="." unique_id=577270510]
-script = ExtResource("2_qr7nc")
-fill_color = Color(0.978828, 0, 0.38150227, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
 
 [node name="Damageable" type="Node" parent="." unique_id=1384947977 node_paths=PackedStringArray("_entity")]
 script = ExtResource("3_0aawm")
@@ -38,8 +68,9 @@ destroy_on_death = true
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://7kmhc7hktvem"
 
-[node name="SimplePatrol" type="Node" parent="." unique_id=308471546 node_paths=PackedStringArray("_entity")]
+[node name="SimplePatrol" type="Node" parent="." unique_id=308471546 node_paths=PackedStringArray("animated_sprite", "_entity")]
 script = ExtResource("8_aqwts")
+animated_sprite = NodePath("../AnimatedSprite2D")
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://cm1r4ivm1k0tp"
 
@@ -78,6 +109,30 @@ collision_mask = 8
 [node name="SharedCollision" type="CollisionShape2D" parent="Hitbox" unique_id=1058137793]
 shape = SubResource("CircleShape2D_5vl63")
 debug_color = Color(0.8549998, 0, 0.9, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=685871888]
+texture_filter = 1
+position = Vector2(0, 2)
+sprite_frames = SubResource("SpriteFrames_upght")
+frame = 3
+frame_progress = 0.16893232
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://assets/Obstacles/crawler.aseprite",
+"source_uid": 7784497754744277820
+}
+metadata/_aseprite_wizard_source_file_hash_ = "96d6a4d18038ff2e0c0def29213bb163"
 
 [connection signal="on_damaged_noarg" from="Damageable" to="Death" method="die"]
 [connection signal="on_damage_given" from="ContactDamage" to="SimplePatrol" method="stop_at_edge" unbinds=1 binds= [false]]

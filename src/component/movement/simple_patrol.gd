@@ -13,6 +13,8 @@ signal edge_reached()
 ## Initial movement direction, -1 for left, 1 for right
 @export var move_dir: float = 1
 
+@export var animated_sprite: AnimatedSprite2D = null
+
 var movement: MovementVector = null
 var _edge_detector: Area2D = null
 var _wall_detector: Area2D = null
@@ -105,6 +107,9 @@ func _physics_process(delta: float) -> void:
 	if _movement_wait > 0:
 		_movement_wait -= delta
 		if _movement_wait <= 0:
+			if animated_sprite:
+				if not animated_sprite.is_playing():
+					animated_sprite.play()
 			_movement_wait = 0
 			move_dir = -signf(move_dir)
 			_position_detectors()
@@ -116,5 +121,7 @@ func _physics_process(delta: float) -> void:
 	movement.movement_vector = Vector2(move_dir, 0)
 
 func stop_at_edge(flip: bool = true) -> void:
+	if animated_sprite:
+		animated_sprite.pause()
 	if not flip: move_dir *= -1
 	_movement_wait = edge_pause_time

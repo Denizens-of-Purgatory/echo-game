@@ -1,16 +1,51 @@
-[gd_scene format=3 uid="uid://cmki0aa0h4pu2"]
+[gd_scene format=4 uid="uid://cmki0aa0h4pu2"]
 
 [ext_resource type="Script" uid="uid://dotxd3ydru4qa" path="res://src/actor/actor.gd" id="1_vlj3n"]
 [ext_resource type="Script" uid="uid://jmux6linguce" path="res://src/component/projectile_attack.gd" id="2_qnt0h"]
 [ext_resource type="PackedScene" uid="uid://cpdh0sxshminh" path="res://obj/entities/turret_projectile.tscn" id="3_l2xea"]
 [ext_resource type="Script" uid="uid://bsn016c10ia1y" path="res://src/component/targeting.gd" id="4_6pb2p"]
-[ext_resource type="Script" uid="uid://bnkw38y6lklqh" path="res://src/testing/render_collision.gd" id="5_ckeak"]
 [ext_resource type="Script" uid="uid://e1fyl8sa5y8g" path="res://src/component/damage/damageable.gd" id="6_4w1b6"]
 [ext_resource type="Script" uid="uid://bld701r3fcq2d" path="res://src/component/damage/health.gd" id="7_s0l2a"]
 [ext_resource type="Script" uid="uid://7kmhc7hktvem" path="res://src/component/damage/death.gd" id="8_3d7dh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3jbo"]
 radius = 8.0
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_s0l2a"]
+_data = PackedByteArray("AAADAAUAAAABAAAAIAAAAEAAAAAWAQAAUklGRg4BAABXRUJQVlA4TAIBAAAvH8APEB8gJCA0u/zf4ZOQgBBtt8JUgQChwKD/AAfzHwD1rwLIzba3bQjoTGia/+YyxevfSQjwZPjKAeQxBK/TZvhTtnDjLZ2kvUJE/ydgN3d9EudOdvRBXJfYSLCjH8C2bCTAQsHiAgNMISujKMgL+DWIgleYRugi+ARdgGmCfgBJ4BPYDuQE5hTbge0qoyWwE1hgtAQ5gg0gCjnUfARfKPjwiGxBdIEoWIRcBJ6shgVWRQ5gn9g82E8+/fy409zN3eTUu/ItSnECKxJ8NKwIDV01IDd8sW5oI4IUAaxID+2U18Ipdt8O5L4EviHF0NB7rDY2qD01qAWY1nJXnH56VwI=")
+size_override = Vector2(32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3d7dh"]
+atlas = SubResource("PortableCompressedTexture2D_s0l2a")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2aij"]
+atlas = SubResource("PortableCompressedTexture2D_s0l2a")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sjwy"]
+atlas = SubResource("PortableCompressedTexture2D_s0l2a")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf1dv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3d7dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2aij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3d7dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sjwy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="Turret" type="RigidBody2D" unique_id=721404364]
 lock_rotation = true
@@ -22,11 +57,6 @@ metadata/_custom_type_script = "uid://dotxd3ydru4qa"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1464491921]
 shape = SubResource("CapsuleShape2D_o3jbo")
 debug_color = Color(0.94016016, 0.0068014525, 0.61543477, 0.41960785)
-
-[node name="RenderCollision" type="Node" parent="." unique_id=2012242853]
-script = ExtResource("5_ckeak")
-fill_color = Color(1, 0, 0.13333334, 1)
-metadata/_custom_type_script = "uid://bnkw38y6lklqh"
 
 [node name="Targeting" type="Node" parent="." unique_id=2128492796 node_paths=PackedStringArray("_entity")]
 script = ExtResource("4_6pb2p")
@@ -63,6 +93,28 @@ script = ExtResource("8_3d7dh")
 destroy_on_death = true
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://7kmhc7hktvem"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=719692808]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rf1dv")
+frame_progress = 0.52876586
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://assets/Obstacles/turret.aseprite",
+"source_uid": 6221449507464929668
+}
+metadata/_aseprite_wizard_source_file_hash_ = "65b6c60affeb9ad60f79fa89e5da04a4"
 
 [connection signal="on_damaged" from="Damageable" to="Health" method="_on_damage_recieved"]
 [connection signal="on_health_depleted" from="Health" to="Death" method="die"]
