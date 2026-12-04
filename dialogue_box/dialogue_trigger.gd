@@ -13,8 +13,9 @@ var _box: DialogueBox
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	if play_on_start:
-		# wait a frame so the DialogueBox has finished its own _ready
 		await get_tree().process_frame
+		while get_tree().paused:
+			await get_tree().process_frame
 		_play()
 
 
