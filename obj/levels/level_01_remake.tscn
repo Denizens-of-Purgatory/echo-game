@@ -8,6 +8,7 @@
 [ext_resource type="TileSet" uid="uid://8hl1divq65x5" path="res://obj/environment/tileset.tres" id="3_mx84o"]
 [ext_resource type="Resource" uid="uid://b4275whqweqx2" path="res://obj/palettes/bg_gloomy.tres" id="3_ppgp8"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="4_5yem7"]
+[ext_resource type="PackedScene" uid="uid://psvq4xub8mgw" path="res://death_screen.tscn" id="4_seyuj"]
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="5_5yem7"]
 [ext_resource type="PackedScene" uid="uid://cxfmyy631abfr" path="res://src/level/falling_platform.tscn" id="6_sp48m"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="7_vmsqx"]
@@ -180,6 +181,8 @@ palette_gfx_foreground = [NodePath("../Terrain")]
 palette_gfx_background = [NodePath("../Background")]
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
+
+[node name="DeathScreen" parent="Level" unique_id=1750282354 instance=ExtResource("4_seyuj")]
 
 [node name="Background" type="Node2D" parent="." unique_id=810734116]
 z_index = -100

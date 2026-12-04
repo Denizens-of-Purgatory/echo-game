@@ -23,11 +23,42 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_pwflc"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="18_62ley"]
+[ext_resource type="PackedScene" uid="uid://psvq4xub8mgw" path="res://death_screen.tscn" id="24_aaq4r"]
 
 [sub_resource type="Resource" id="Resource_5ir2u"]
 script = ExtResource("16_pwflc")
 portrait = ExtResource("17_5ir2u")
-text = "But, was she really my friend?"
+text = "It was an accident."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_l4ugm"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "I remember."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_r3mgg"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "It was..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_37jys"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "...an...accident."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ndmqb"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "Was it...an accident?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_18hur"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("18_62ley")
+text = "I told you. No one escapes this place."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_gi0yw"]
@@ -132,7 +163,7 @@ position = Vector2(24, -4144)
 cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
 cutscene_hard_transition = true
 cutscene_sfx = ExtResource("7_73cio")
-cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_5ir2u")])
+cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_5ir2u"), SubResource("Resource_l4ugm"), SubResource("Resource_r3mgg"), SubResource("Resource_37jys"), SubResource("Resource_ndmqb"), SubResource("Resource_18hur")])
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
@@ -440,5 +471,7 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
 play_on_start = true
+
+[node name="DeathScreen" parent="." unique_id=1750282354 instance=ExtResource("24_aaq4r")]
 
 [editable path="Level/NextLevelPortal"]

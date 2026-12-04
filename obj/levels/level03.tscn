@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="16_ylfu5"]
 [ext_resource type="Texture2D" uid="uid://bsllc6gj5rs6v" path="res://assets/cut_scenes/memory_background_4.png" id="17_tc1n2"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="19_xxc55"]
+[ext_resource type="PackedScene" uid="uid://psvq4xub8mgw" path="res://death_screen.tscn" id="23_60hb2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhhig"]
 load_path = "res://.godot/imported/Walls.png-47dea1c61f599cb67000e4afdbcf6833.ctex"
@@ -618,5 +619,7 @@ position = Vector2(170, -126)
 scale = Vector2(1, 40.92)
 shape = SubResource("RectangleShape2D_tc1n2")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DeathScreen" parent="." unique_id=1750282354 instance=ExtResource("23_60hb2")]
 
 [editable path="NextLevelPortal"]

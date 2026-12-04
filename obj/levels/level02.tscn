@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_6qm26"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_w1up3"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="19_6qm26"]
+[ext_resource type="PackedScene" uid="uid://psvq4xub8mgw" path="res://death_screen.tscn" id="22_t4avf"]
 
 [sub_resource type="Resource" id="Resource_tgg22"]
 script = ExtResource("16_6qm26")
@@ -301,5 +302,7 @@ position = Vector2(170, -126)
 scale = Vector2(1, 10.760002)
 shape = SubResource("RectangleShape2D_t7f8q")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DeathScreen" parent="." unique_id=1750282354 instance=ExtResource("22_t4avf")]
 
 [editable path="NextLevelPortal"]

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://psvq4xub8mgw"]
+
+[ext_resource type="Script" uid="uid://c6m0prd6lqp0r" path="res://death_screen.gd" id="1_ex68u"]
+[ext_resource type="Texture2D" uid="uid://dd36fcjaliyvq" path="res://assets/retry/retry-screen-export.png" id="2_6bi5g"]
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=1750282354]
+layer = 100
+script = ExtResource("1_ex68u")
+
+[node name="Root" type="Control" parent="." unique_id=1486365613]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Root" unique_id=168299786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6bi5g")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RespawnButton" type="Button" parent="Root" unique_id=243944623]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -15.5
+offset_right = 33.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Respawn"
