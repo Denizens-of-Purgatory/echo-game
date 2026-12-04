@@ -443,6 +443,25 @@ position = Vector2(2933, 225)
 [node name="FallingPlatform10" parent="Terrain" unique_id=1229644867 instance=ExtResource("5_nhhig")]
 position = Vector2(3066, 86)
 
+[node name="Crawler8" parent="Terrain" unique_id=2104961161 instance=ExtResource("7_dpo86")]
+position = Vector2(-417, 198)
+
+[node name="Crawler9" parent="Terrain" unique_id=2008386431 instance=ExtResource("7_dpo86")]
+position = Vector2(-73, 197)
+
+[node name="Turret5" parent="Terrain" unique_id=1553749785 instance=ExtResource("8_nhhig")]
+position = Vector2(-47, -79)
+gravity_scale = 0.0
+
+[node name="Crawler10" parent="Terrain" unique_id=1310615204 instance=ExtResource("7_dpo86")]
+position = Vector2(2614, -104)
+
+[node name="FallSpike5" parent="Terrain" unique_id=770115646 instance=ExtResource("6_qdv2h")]
+position = Vector2(3177, -266)
+
+[node name="FallSpike6" parent="Terrain" unique_id=471821295 instance=ExtResource("6_qdv2h")]
+position = Vector2(3387, -122)
+
 [node name="TerrainAreas" type="Node2D" parent="." unique_id=197704875]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="TerrainAreas" unique_id=1752671644]
@@ -558,16 +577,6 @@ repeat_times = 9
 use_parent_material = true
 texture = ExtResource("11_ylfu5")
 
-[node name="Crawler" parent="." unique_id=2104961161 instance=ExtResource("7_dpo86")]
-position = Vector2(-417, 198)
-
-[node name="Crawler2" parent="." unique_id=2008386431 instance=ExtResource("7_dpo86")]
-position = Vector2(-73, 197)
-
-[node name="Turret" parent="." unique_id=1553749785 instance=ExtResource("8_nhhig")]
-position = Vector2(-47, -79)
-gravity_scale = 0.0
-
 [node name="NextLevelPortal" parent="." unique_id=1976154138 instance=ExtResource("2_tt04m")]
 position = Vector2(3911, -139)
 
@@ -575,15 +584,6 @@ position = Vector2(3911, -139)
 next_level_scene = ExtResource("13_ylfu5")
 cutscene = ExtResource("14_a1i2d")
 cutscene_lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_x4a2p"), SubResource("Resource_ylfu5")])
-
-[node name="Crawler3" parent="." unique_id=1310615204 instance=ExtResource("7_dpo86")]
-position = Vector2(2614, -104)
-
-[node name="FallSpike" parent="." unique_id=770115646 instance=ExtResource("6_qdv2h")]
-position = Vector2(3177, -266)
-
-[node name="FallSpike2" parent="." unique_id=471821295 instance=ExtResource("6_qdv2h")]
-position = Vector2(3387, -122)
 
 [node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=1190350877]
 
