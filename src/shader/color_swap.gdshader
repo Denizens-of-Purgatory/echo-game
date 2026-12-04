@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-const int MAX_COLORS = 8;
+const int MAX_COLORS = 16;
 uniform int color_count : hint_range(0, MAX_COLORS, 1) = 4;
 
 uniform vec4 original_colors[MAX_COLORS] : source_color;
