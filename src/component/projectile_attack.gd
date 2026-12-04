@@ -7,6 +7,7 @@ extends Component
 @export var aim_to_target: bool = false
 @export var auto_attack: bool = false
 @export var cooldown: float = 1
+@export var attack_range: float = 400.0
 
 var movement: MovementVector = null
 var aim: Vector2 = Vector2(1, 0)
@@ -33,9 +34,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if aim_to_target and targeting.target:
 		var dif := targeting.target.global_position - entity2d.global_position
-		dif.normalized()
-		aim = dif
-		if auto_attack:
+		var distance: float = dif.length()
+		if distance > 0.0:
+			aim = dif.normalized()
+		if auto_attack and distance <= attack_range:
 			_handle_auto_attack()
 	elif aim_to_movement:
 		if movement.movement_vector.x != 0:
