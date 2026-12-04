@@ -5,12 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://d351njv1dk4vo" path="res://assets/Obstacles/Spikes/Spike_tiles.png" id="3_j0upe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ib2y"]
-size = Vector2(130.5, 456)
+size = Vector2(128, 456)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8ckf"]
-size = Vector2(39.5, 66)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_j0upe"]
+points = PackedVector2Array(-16, -24, 16, -24, 0, 24)
 
 [node name="FallSpike" type="Node2D" unique_id=1624905487]
+use_parent_material = true
 script = ExtResource("1_8dva6")
 
 [node name="TriggerArea" type="Area2D" parent="." unique_id=1608996738]
@@ -19,11 +20,13 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1842531076]
-position = Vector2(19.75, 172)
+position = Vector2(0, 228)
 shape = SubResource("RectangleShape2D_8ib2y")
+debug_color = Color(0.96, 0.19200005, 0, 0)
 
 [node name="MovingSpike" type="Node2D" parent="." unique_id=1831042347]
 unique_name_in_owner = true
+use_parent_material = true
 
 [node name="ContactDamage" type="Node" parent="MovingSpike" unique_id=458471678 node_paths=PackedStringArray("hitbox", "_entity")]
 script = ExtResource("2_cxfb8")
@@ -33,8 +36,9 @@ _entity = NodePath("..")
 metadata/_custom_type_script = "uid://bdhislghpkh3c"
 
 [node name="IndividualSpike" type="Sprite2D" parent="MovingSpike" unique_id=1759100068]
-position = Vector2(19.000002, -21)
-scale = Vector2(2.4277484, 5.069696)
+use_parent_material = true
+position = Vector2(0, 28)
+scale = Vector2(2, 4)
 texture = ExtResource("3_j0upe")
 region_enabled = true
 region_rect = Rect2(30.732487, 0, 18.404552, 14.486202)
@@ -45,9 +49,9 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingSpike/Hitbox" unique_id=1448967319]
-position = Vector2(19.25, -24)
-shape = SubResource("RectangleShape2D_k8ckf")
+position = Vector2(0, 24)
+shape = SubResource("ConvexPolygonShape2D_j0upe")
+debug_color = Color(0.99, 0, 0.23099978, 0)
 
 [node name="GroundRay" type="RayCast2D" parent="." unique_id=1876320936]
 unique_name_in_owner = true
-position = Vector2(6, 18)

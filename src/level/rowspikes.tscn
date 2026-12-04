@@ -5,9 +5,10 @@
 [ext_resource type="Script" uid="uid://bdhislghpkh3c" path="res://src/component/damage/contact_damage.gd" id="3_wqmpr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ib2y"]
-size = Vector2(47, 12.5)
+size = Vector2(64, 16)
 
 [node name="Spikes" type="Node2D" unique_id=20091395]
+use_parent_material = true
 script = ExtResource("1_c7yps")
 
 [node name="ContactDamage" type="Node" parent="." unique_id=717704588 node_paths=PackedStringArray("hitbox", "_entity")]
@@ -18,16 +19,16 @@ _entity = NodePath("..")
 metadata/_custom_type_script = "uid://bdhislghpkh3c"
 
 [node name="4ConjoinedSpikes" type="Sprite2D" parent="." unique_id=551407168]
-position = Vector2(23.237804, -7.527777)
-scale = Vector2(0.7425686, 0.92460334)
+use_parent_material = true
+position = Vector2(0, -4)
 texture = ExtResource("3_6gbx1")
 region_enabled = true
-region_rect = Rect2(0, 17.875963, 64, 14.124037)
+region_rect = Rect2(0, 16, 64, 16)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1929171991]
 collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1022249610]
-position = Vector2(23, -6.75)
 shape = SubResource("RectangleShape2D_8ib2y")
+debug_color = Color(0.99, 0, 0.23099978, 0)

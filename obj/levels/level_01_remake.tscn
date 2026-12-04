@@ -8,13 +8,13 @@
 [ext_resource type="TileSet" uid="uid://8hl1divq65x5" path="res://obj/environment/tileset.tres" id="3_mx84o"]
 [ext_resource type="Resource" uid="uid://b4275whqweqx2" path="res://obj/palettes/bg_gloomy.tres" id="3_ppgp8"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="4_5yem7"]
-[ext_resource type="Texture2D" uid="uid://dhrau7nmxp2vj" path="res://assets/Obstacles/Spikes/Individual Spike.png" id="4_m1te1"]
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="5_5yem7"]
 [ext_resource type="PackedScene" uid="uid://cxfmyy631abfr" path="res://src/level/falling_platform.tscn" id="6_sp48m"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="7_vmsqx"]
 [ext_resource type="PackedScene" uid="uid://bce7uh33o3x3k" path="res://obj/environment/ladder.tscn" id="8_gi0yw"]
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="9_q1lhj"]
 [ext_resource type="PackedScene" uid="uid://cuoc4k1r40x0k" path="res://obj/levels/level02.tscn" id="10_ppgp8"]
+[ext_resource type="Texture2D" uid="uid://d351njv1dk4vo" path="res://assets/Obstacles/Spikes/Spike_tiles.png" id="10_vgd2u"]
 [ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="14_sp48m"]
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="15_vmsqx"]
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_gi0yw"]
@@ -222,6 +222,7 @@ tile_map_data = PackedByteArray("AADt/wcAAAAEAAEAAADt/wYAAAACAAEAAADt/wUAAAACAAE
 tile_set = ExtResource("3_mx84o")
 
 [node name="SolidCollision" type="StaticBody2D" parent="Terrain" unique_id=1970901000]
+visible = false
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SolidCollision" unique_id=1779083727]
@@ -361,6 +362,7 @@ position = Vector2(912, -183)
 shape = SubResource("RectangleShape2D_oc1un")
 
 [node name="PlatformCollision" type="StaticBody2D" parent="Terrain" unique_id=1078648563]
+visible = false
 collision_layer = 2
 collision_mask = 0
 
@@ -393,175 +395,173 @@ one_way_collision_margin = 0.0
 debug_color = Color(0.8098631, 0.41274306, 0, 0.41960785)
 
 [node name="Hazards" type="Node2D" parent="Terrain" unique_id=1552924198]
+z_index = -1
 use_parent_material = true
 
 [node name="FallSpike" parent="Terrain/Hazards" unique_id=1624905487 instance=ExtResource("3_alc5w")]
-position = Vector2(857, -74)
+position = Vector2(904, -136)
 
 [node name="FallSpike2" parent="Terrain/Hazards" unique_id=2002902597 instance=ExtResource("3_alc5w")]
-position = Vector2(736, -74)
+position = Vector2(760, -136)
 
 [node name="FallSpike3" parent="Terrain/Hazards" unique_id=1661134705 instance=ExtResource("3_alc5w")]
-position = Vector2(1052, -74)
-
-[node name="IndividualSpike2" type="Sprite2D" parent="Terrain/Hazards" unique_id=1194233679]
-position = Vector2(3104.1694, -204.6478)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
-
-[node name="IndividualSpike" type="Sprite2D" parent="Terrain/Hazards" unique_id=1067038862]
-position = Vector2(906, -115.00001)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(1056, -136)
 
 [node name="spikes" parent="Terrain/Hazards" unique_id=20091395 instance=ExtResource("5_5yem7")]
-position = Vector2(767, 241)
+position = Vector2(800, 240)
 
 [node name="spikes2" parent="Terrain/Hazards" unique_id=1202261729 instance=ExtResource("5_5yem7")]
-position = Vector2(817, 241)
+position = Vector2(856, 240)
 
 [node name="spikes3" parent="Terrain/Hazards" unique_id=396717884 instance=ExtResource("5_5yem7")]
-position = Vector2(865, 241)
+position = Vector2(912, 240)
 
 [node name="spikes4" parent="Terrain/Hazards" unique_id=110476734 instance=ExtResource("5_5yem7")]
-position = Vector2(913, 242)
-
-[node name="spikes5" parent="Terrain/Hazards" unique_id=1296048392 instance=ExtResource("5_5yem7")]
-position = Vector2(961, 242)
+position = Vector2(968, 240)
 
 [node name="spikes6" parent="Terrain/Hazards" unique_id=210965005 instance=ExtResource("5_5yem7")]
-position = Vector2(1007, 242)
+position = Vector2(1024, 240)
 
 [node name="spikes7" parent="Terrain/Hazards" unique_id=220084662 instance=ExtResource("5_5yem7")]
-position = Vector2(1028, 242)
+position = Vector2(1080, 240)
 
 [node name="MovingSpike" parent="Terrain/Hazards" unique_id=1367459856 instance=ExtResource("3_alc5w")]
-position = Vector2(1628, -138)
+position = Vector2(1672, -208)
 
 [node name="MovingSpike2" parent="Terrain/Hazards" unique_id=1486122677 instance=ExtResource("3_alc5w")]
-position = Vector2(1301, -441)
+position = Vector2(1352, -504)
 
 [node name="MovingSpike3" parent="Terrain/Hazards" unique_id=1442595111 instance=ExtResource("3_alc5w")]
-position = Vector2(1070, -712)
+position = Vector2(1104, -776)
 
 [node name="spikes8" parent="Terrain/Hazards" unique_id=1239135299 instance=ExtResource("5_5yem7")]
-position = Vector2(1603, 414)
+position = Vector2(1624, 416)
 
 [node name="spikes9" parent="Terrain/Hazards" unique_id=643771649 instance=ExtResource("5_5yem7")]
-position = Vector2(1650, 414)
+position = Vector2(1680, 416)
 
 [node name="spikes10" parent="Terrain/Hazards" unique_id=862789978 instance=ExtResource("5_5yem7")]
-position = Vector2(225, 241)
+position = Vector2(248, 240)
 
 [node name="spikes11" parent="Terrain/Hazards" unique_id=1062654178 instance=ExtResource("5_5yem7")]
-position = Vector2(271, 241)
+position = Vector2(304, 240)
 
 [node name="spikes12" parent="Terrain/Hazards" unique_id=1023893901 instance=ExtResource("5_5yem7")]
-position = Vector2(318, 241)
+position = Vector2(360, 240)
 
 [node name="spikes13" parent="Terrain/Hazards" unique_id=1039593416 instance=ExtResource("5_5yem7")]
-position = Vector2(365, 241)
-
-[node name="spikes14" parent="Terrain/Hazards" unique_id=600546221 instance=ExtResource("5_5yem7")]
-position = Vector2(412, 241)
+position = Vector2(416, 240)
 
 [node name="spikes15" parent="Terrain/Hazards" unique_id=222302730 instance=ExtResource("5_5yem7")]
-position = Vector2(459, 241)
+position = Vector2(472, 240)
 
 [node name="spikes16" parent="Terrain/Hazards" unique_id=574989727 instance=ExtResource("5_5yem7")]
-position = Vector2(506, 241)
+position = Vector2(528, 240)
 
 [node name="spikes17" parent="Terrain/Hazards" unique_id=150965104 instance=ExtResource("5_5yem7")]
-position = Vector2(553, 241)
+position = Vector2(584, 240)
 
 [node name="spikes18" parent="Terrain/Hazards" unique_id=1925703371 instance=ExtResource("5_5yem7")]
-position = Vector2(601, 241)
+position = Vector2(640, 240)
+
+[node name="IndividualSpike" type="Sprite2D" parent="Terrain/Hazards" unique_id=1067038862]
+position = Vector2(848, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike3" type="Sprite2D" parent="Terrain/Hazards" unique_id=940703678]
-position = Vector2(927, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(864, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike4" type="Sprite2D" parent="Terrain/Hazards" unique_id=125411088]
-position = Vector2(951, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(880, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike5" type="Sprite2D" parent="Terrain/Hazards" unique_id=1768526609]
-position = Vector2(970, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(944, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike6" type="Sprite2D" parent="Terrain/Hazards" unique_id=141932515]
-position = Vector2(1046, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(1016, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike7" type="Sprite2D" parent="Terrain/Hazards" unique_id=427455942]
-position = Vector2(992, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(960, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike8" type="Sprite2D" parent="Terrain/Hazards" unique_id=213760889]
-position = Vector2(785, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(784, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike9" type="Sprite2D" parent="Terrain/Hazards" unique_id=681967662]
-position = Vector2(805, -115.00001)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(800, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike10" type="Sprite2D" parent="Terrain/Hazards" unique_id=1512695356]
-position = Vector2(826, -115.00001)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(816, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike11" type="Sprite2D" parent="Terrain/Hazards" unique_id=1057854848]
-position = Vector2(847, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(832, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike12" type="Sprite2D" parent="Terrain/Hazards" unique_id=1844468710]
-position = Vector2(1028, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(1000, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="IndividualSpike13" type="Sprite2D" parent="Terrain/Hazards" unique_id=2056096079]
-position = Vector2(1010, -115)
-rotation = -3.1415925
-scale = Vector2(1, 3.100603)
-texture = ExtResource("4_m1te1")
+position = Vector2(984, -128)
+texture = ExtResource("10_vgd2u")
+hframes = 4
+vframes = 2
+frame = 2
 
 [node name="spikes20" parent="Terrain/Hazards" unique_id=1531612989 instance=ExtResource("5_5yem7")]
-position = Vector2(1267, 340)
+position = Vector2(1272, 336)
 
 [node name="spikes21" parent="Terrain/Hazards" unique_id=1505544519 instance=ExtResource("5_5yem7")]
-position = Vector2(1314, 340)
+position = Vector2(1328, 336)
 
 [node name="spikes22" parent="Terrain/Hazards" unique_id=1306250188 instance=ExtResource("5_5yem7")]
-position = Vector2(1362, 340)
+position = Vector2(1384, 336)
 
 [node name="spikes23" parent="Terrain/Hazards" unique_id=1145358014 instance=ExtResource("5_5yem7")]
-position = Vector2(1410, 339)
+position = Vector2(1440, 336)
 
 [node name="spikes24" parent="Terrain/Hazards" unique_id=1841821113 instance=ExtResource("5_5yem7")]
-position = Vector2(1448, 338)
-
-[node name="Spikes" parent="Terrain/Hazards" unique_id=831543290 instance=ExtResource("5_5yem7")]
-position = Vector2(623, 241)
+position = Vector2(1496, 336)
 
 [node name="FallingPlatform" parent="Terrain" unique_id=892517272 instance=ExtResource("6_sp48m")]
 position = Vector2(894, 166)

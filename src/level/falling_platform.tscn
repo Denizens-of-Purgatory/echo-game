@@ -63,21 +63,27 @@ size = Vector2(48, 15)
 size = Vector2(48, 6.5)
 
 [node name="FallingPlatform" type="StaticBody2D" unique_id=1634158947]
+use_parent_material = true
+collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_n8rnf")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=583571]
-tile_map_data = PackedByteArray(0, 0, 1, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 2, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 3, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0)
+use_parent_material = true
+tile_map_data = PackedByteArray(0, 0, 1, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 0, 0, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0, 255, 255, 255, 255, 0, 0, 3, 0, 3, 0, 0, 0)
 tile_set = SubResource("TileSet_nefgf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=568266647]
-position = Vector2(40, -8.5)
+position = Vector2(8, -8.5)
 shape = SubResource("RectangleShape2D_8w43j")
+one_way_collision = true
+debug_color = Color(0.7831864, 0.43520108, 7.70092e-07, 0.41960785)
 
 [node name="TopTrigger" type="Area2D" parent="." unique_id=609505970]
+visible = false
 collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopTrigger" unique_id=1626863603]
-position = Vector2(40, -19)
+position = Vector2(8, -19)
 shape = SubResource("RectangleShape2D_n8rnf")
