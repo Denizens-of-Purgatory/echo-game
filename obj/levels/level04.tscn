@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bceffp1h7h6uh" path="res://assets/Walls/Walls.png" id="1_dm24t"]
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="2_brbom"]
-[ext_resource type="PackedScene" uid="uid://cicbnf48qf6f" path="res://obj/levels/level03.tscn" id="3_jpuau"]
+[ext_resource type="PackedScene" uid="uid://drviea7pl2hcg" path="res://obj/levels/level_01_remake.tscn" id="3_62ley"]
+[ext_resource type="Texture2D" uid="uid://clcrflkfe5jwh" path="res://assets/cut_scenes/memory_background_5.png" id="4_62ley"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="4_brbom"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="5_4qcmg"]
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="5_6tf60"]
@@ -160,7 +161,8 @@ position = Vector2(258, -2361)
 position = Vector2(-229, -1808)
 
 [node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
-next_level_scene = ExtResource("3_jpuau")
+next_level_scene = ExtResource("3_62ley")
+cutscene = ExtResource("4_62ley")
 cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_pwflc"), SubResource("Resource_5ir2u"), SubResource("Resource_43fuj"), SubResource("Resource_l4ugm"), SubResource("Resource_r3mgg"), SubResource("Resource_37jys")])
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
