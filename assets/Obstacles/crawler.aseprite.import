@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://di54snblhxcdg"
+path="res://.godot/imported/crawler.aseprite-dbcdc409643a3ccdee99ed1457e3e660.res"
+
+[deps]
+
+source_file="res://assets/Obstacles/crawler.aseprite"
+dest_files=["res://.godot/imported/crawler.aseprite-dbcdc409643a3ccdee99ed1457e3e660.res"]
+
+[params]
+
