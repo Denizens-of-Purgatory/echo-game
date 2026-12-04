@@ -10,13 +10,14 @@
 [ext_resource type="AudioStream" uid="uid://cou1iwaqcmls1" path="res://assets/sfx/music/011-MagicalCavern.ogg" id="3_mb25w"]
 [ext_resource type="Texture2D" uid="uid://bb4tkxh7t05rf" path="res://assets/cut_scenes/memory_background_2.png" id="7_i7ewc"]
 
-[node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero", "cutscene_overlay", "cutscene_image")]
+[node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero", "sfx_player", "cutscene_overlay", "cutscene_image")]
 process_mode = 3
 script = ExtResource("1_y5a5f")
 starting_level = ExtResource("2_2yhgu")
 music_player = NodePath("MusicPlayer")
 camera = NodePath("Camera")
 hero = NodePath("Hero")
+sfx_player = NodePath("SfxStreamPlayer")
 cutscene_overlay = NodePath("CanvasLayer/Control2")
 cutscene_image = NodePath("CanvasLayer/Control2/TextureRect")
 default_foreground_palette = ExtResource("2_wgbop")
@@ -24,6 +25,8 @@ default_background_palette = ExtResource("3_2yhgu")
 _foreground_palette = ExtResource("2_wgbop")
 _background_palette = ExtResource("3_2yhgu")
 metadata/_custom_type_script = "uid://dtyndql3krjbq"
+
+[node name="SfxStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=719227170]
 
 [node name="MusicPlayer" type="Node" parent="." unique_id=1199775485 node_paths=PackedStringArray("audio_player")]
 script = ExtResource("2_f3wxv")

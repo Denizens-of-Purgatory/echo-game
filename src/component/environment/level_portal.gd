@@ -37,7 +37,11 @@ func _handle_cutscene_transitions() -> void:
 		await on_progress_cutscene
 		_cutscene_index += 1
 		if _cutscene_index < cutscenes.size():
-			Game.fade_transition_cutscene(cutscenes[_cutscene_index], cutscene_hard_transition)
+			Game.fade_transition_cutscene(
+				cutscenes[_cutscene_index], 
+				cutscene_hard_transition, 
+				cutscene_sfx
+			)
 	_cutscenes_finished = true
 	on_cutscenes_finished.emit()
 

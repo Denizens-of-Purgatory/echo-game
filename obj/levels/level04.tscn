@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://do32ukmgqvt88" path="res://assets/cut_scenes/memory_background_6.png" id="6_43fuj"]
 [ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="7_5gfpu"]
 [ext_resource type="PackedScene" uid="uid://bopgqfppcaj0o" path="res://obj/actors/crawler.tscn" id="7_6tf60"]
+[ext_resource type="AudioStream" uid="uid://dtoeabtp3godd" path="res://assets/sfx/gameplay/thunder.wav" id="7_73cio"]
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="7_n1co1"]
 [ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="9_5gfpu"]
 [ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_jpuau"]
@@ -130,6 +131,7 @@ position = Vector2(24, -4144)
 [node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
 cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
 cutscene_hard_transition = true
+cutscene_sfx = ExtResource("7_73cio")
 cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_5ir2u")])
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]

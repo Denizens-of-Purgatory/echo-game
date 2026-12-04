@@ -11,6 +11,7 @@ signal on_cutscene_transition()
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
 @export var hero: Hero = null
+@export var sfx_player: AudioStreamPlayer = null
 @export var cutscene_overlay: Control = null
 @export var cutscene_image: TextureRect = null
 @export var cutscene_fade_time: float = 1.0
@@ -146,6 +147,10 @@ func _process(delta: float) -> void:
 	if _cutscene_fading != 0:
 		_handle_cutscene_fade(delta)
 
+func play_sound(audio: AudioStream):
+	sfx_player.stream = audio
+	sfx_player.play()
+
 func fade_to_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
 	cutscene_overlay.modulate.a = 0
 	cutscene_image.modulate.a = 0
@@ -157,8 +162,12 @@ func fade_to_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
 		_cutscene_fade_delta = 1
 	get_tree().paused = true
 
-func fade_transition_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
+func fade_transition_cutscene(image: Texture2D, hard_cut: bool = false, sfx: AudioStream = null) -> void:
 	if _cutscene_transition: return
+	
+	if sfx:
+		play_sound(sfx)
+		
 	if hard_cut:
 		cutscene_image.texture = image
 		return
