@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://d2w8ctlk37sr0"
+path="res://.godot/imported/player_echo.aseprite-4402acb87961b3e7a986276f2fa25dd8.res"
+
+[deps]
+
+source_file="res://assets/gfx/actors/player_echo.aseprite"
+dest_files=["res://.godot/imported/player_echo.aseprite-4402acb87961b3e7a986276f2fa25dd8.res"]
+
+[params]
+
