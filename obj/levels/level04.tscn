@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="5_4qcmg"]
 [ext_resource type="PackedScene" uid="uid://bd60ad21iytho" path="res://src/level/rowspikes.tscn" id="5_6tf60"]
 [ext_resource type="PackedScene" uid="uid://cxfmyy631abfr" path="res://src/level/falling_platform.tscn" id="5_brbom"]
+[ext_resource type="Texture2D" uid="uid://do32ukmgqvt88" path="res://assets/cut_scenes/memory_background_6.png" id="6_43fuj"]
 [ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="7_5gfpu"]
 [ext_resource type="PackedScene" uid="uid://bopgqfppcaj0o" path="res://obj/actors/crawler.tscn" id="7_6tf60"]
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="7_n1co1"]
@@ -20,10 +21,6 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_pwflc"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="18_62ley"]
-
-[sub_resource type="Resource" id="Resource_60hb2"]
-script = ExtResource("16_pwflc")
-metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_gi0yw"]
 script = ExtResource("16_pwflc")
@@ -121,14 +118,11 @@ _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
 
 [node name="NextLevelPortal" parent="Level" unique_id=1976154138 instance=ExtResource("2_brbom")]
-position = Vector2(258, -2361)
-
-[node name="PortalCollision" parent="Level/NextLevelPortal" index="0" unique_id=1329169192]
-position = Vector2(-229, -1808)
+position = Vector2(32, -4152)
 
 [node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
-cutscene = ExtResource("4_62ley")
-cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_60hb2")])
+cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
+cutscene_hard_transition = true
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 

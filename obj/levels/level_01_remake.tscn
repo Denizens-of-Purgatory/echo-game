@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="14_sp48m"]
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="15_vmsqx"]
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_gi0yw"]
+[ext_resource type="Texture2D" uid="uid://djkav42fv4osm" path="res://assets/cut_scenes/memory_background_1.png" id="16_vgd2u"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_gi0yw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6w6x"]
@@ -587,6 +588,7 @@ position = Vector2(1600, -672)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("10_ppgp8")
+cutscenes = Array[Texture2D]([ExtResource("16_vgd2u")])
 cutscene_lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_2su0y")])
 
 [node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=1289758211]

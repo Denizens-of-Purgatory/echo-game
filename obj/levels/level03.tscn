@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="14_eulkt"]
 [ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="15_x4a2p"]
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="16_ylfu5"]
+[ext_resource type="Texture2D" uid="uid://bsllc6gj5rs6v" path="res://assets/cut_scenes/memory_background_4.png" id="17_tc1n2"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="19_xxc55"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhhig"]
@@ -566,7 +567,7 @@ position = Vector2(3911, -139)
 
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("13_ylfu5")
-cutscene = ExtResource("14_a1i2d")
+cutscenes = Array[Texture2D]([ExtResource("14_a1i2d"), ExtResource("17_tc1n2")])
 cutscene_lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_x4a2p"), SubResource("Resource_ylfu5")])
 
 [node name="Crawler3" parent="." unique_id=1310615204 instance=ExtResource("7_dpo86")]

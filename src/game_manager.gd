@@ -5,6 +5,7 @@ signal on_paused()
 signal on_resumed()
 signal on_cutscene_fade()
 signal on_accept_pressed()
+signal on_cutscene_transition()
 
 @export var starting_level: PackedScene = null
 @export var music_player: MusicPlayer = null
@@ -24,6 +25,7 @@ var current_level: Level = null
 var _is_paused: bool = false
 var _cutscene_fade_delta: float = 0
 var _cutscene_fading: float = 0
+var _cutscene_transition: bool = false
 
 var is_paused: bool:
 	get: return _is_paused
@@ -81,6 +83,15 @@ func _search_for_camera() -> void:
 
 func _handle_cutscene_fade(delta: float) -> void:
 	_cutscene_fade_delta += _cutscene_fading * delta / cutscene_fade_time
+	
+	if _cutscene_transition and _cutscene_fading < 0:
+		if _cutscene_fade_delta <= 0.5:
+			_cutscene_fading *= -1
+			_cutscene_transition = false
+			_cutscene_fade_delta = 0.5
+			on_cutscene_transition.emit()
+			return
+	
 	if _cutscene_fade_delta >= 1:
 		_cutscene_fade_delta = 1
 		_cutscene_fading = 0
@@ -118,6 +129,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_pressed() and event.is_action("ui_accept"):
 		on_accept_pressed.emit()
+	if event.is_pressed() and event.is_action("admin_win_level"):
+		win_level()
 	if event.is_pressed() and event.is_action("pause_game"):
 		if is_paused: resume()
 		else: 
@@ -143,6 +156,21 @@ func fade_to_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
 	if hard_cut:
 		_cutscene_fade_delta = 1
 	get_tree().paused = true
+
+func fade_transition_cutscene(image: Texture2D, hard_cut: bool = false) -> void:
+	if _cutscene_transition: return
+	if hard_cut:
+		cutscene_image.texture = image
+		return
+	
+	cutscene_overlay.modulate.a = 1
+	cutscene_image.modulate.a = 1
+	_cutscene_fading = -1
+	_cutscene_fade_delta = 1
+	_cutscene_transition = true
+	
+	await on_cutscene_transition
+	cutscene_image.texture = image
 
 func fade_away_cutscene() -> void:
 	cutscene_overlay.modulate.a = 1
@@ -195,6 +223,20 @@ func restart_level() -> void:
 		Level
 	)
 	Level.start_level(level_reset)
+
+func win_level() -> void:
+	var portal: LevelPortal = null
+	for child in current_level.get_children():
+		if child is Area2D:
+			if Component.get_component(child, LevelPortal):
+				portal = Component.get_component(child, LevelPortal)
+	if not portal:
+		for child in current_level.entity.get_children():
+			if child is Area2D:
+				if Component.get_component(child, LevelPortal):
+					portal = Component.get_component(child, LevelPortal)
+	if not portal: return
+	hero.global_position = (portal.entity as Node2D).global_position
 
 func pause() -> void:
 	if _is_paused: return
