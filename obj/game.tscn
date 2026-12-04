@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://biq60ms5kjcl1"]
 
 [ext_resource type="Script" uid="uid://dtyndql3krjbq" path="res://src/game_manager.gd" id="1_y5a5f"]
+[ext_resource type="PackedScene" uid="uid://drviea7pl2hcg" path="res://obj/levels/level_01_remake.tscn" id="2_2yhgu"]
 [ext_resource type="PackedScene" uid="uid://bxca1stph2q1h" path="res://obj/camera.tscn" id="2_6d1hs"]
 [ext_resource type="Script" uid="uid://b45ibow466kxg" path="res://src/music_player.gd" id="2_f3wxv"]
-[ext_resource type="Resource" uid="uid://d0tbw06wlj21i" path="res://obj/palettes/environment_gloomy.tres" id="2_gervb"]
+[ext_resource type="Resource" uid="uid://dl8tqnh0l1dv7" path="res://obj/palettes/fg_gloomy.tres" id="2_wgbop"]
+[ext_resource type="Resource" uid="uid://b4275whqweqx2" path="res://obj/palettes/bg_gloomy.tres" id="3_2yhgu"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="3_f3wxv"]
 [ext_resource type="AudioStream" uid="uid://cou1iwaqcmls1" path="res://assets/sfx/music/011-MagicalCavern.ogg" id="3_mb25w"]
 [ext_resource type="Texture2D" uid="uid://bb4tkxh7t05rf" path="res://assets/cut_scenes/memory_background_2.png" id="7_i7ewc"]
@@ -11,15 +13,16 @@
 [node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero", "cutscene_overlay", "cutscene_image")]
 process_mode = 3
 script = ExtResource("1_y5a5f")
+starting_level = ExtResource("2_2yhgu")
 music_player = NodePath("MusicPlayer")
 camera = NodePath("Camera")
 hero = NodePath("Hero")
 cutscene_overlay = NodePath("CanvasLayer/Control2")
 cutscene_image = NodePath("CanvasLayer/Control2/TextureRect")
-default_foreground_palette = ExtResource("2_gervb")
-default_background_palette = ExtResource("2_gervb")
-_foreground_palette = ExtResource("2_gervb")
-_background_palette = ExtResource("2_gervb")
+default_foreground_palette = ExtResource("2_wgbop")
+default_background_palette = ExtResource("3_2yhgu")
+_foreground_palette = ExtResource("2_wgbop")
+_background_palette = ExtResource("3_2yhgu")
 metadata/_custom_type_script = "uid://dtyndql3krjbq"
 
 [node name="MusicPlayer" type="Node" parent="." unique_id=1199775485 node_paths=PackedStringArray("audio_player")]
