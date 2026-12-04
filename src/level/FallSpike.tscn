@@ -8,7 +8,7 @@
 size = Vector2(128, 456)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_j0upe"]
-points = PackedVector2Array(-16, -24, 16, -24, 0, 24)
+points = PackedVector2Array(-24, -24, 24, -24, 0, 48)
 
 [node name="FallSpike" type="Node2D" unique_id=1624905487]
 use_parent_material = true
@@ -35,9 +35,25 @@ damage = 100.0
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://bdhislghpkh3c"
 
+[node name="IndividualSpike3" type="Sprite2D" parent="MovingSpike" unique_id=1616007897]
+use_parent_material = true
+position = Vector2(0, 40)
+scale = Vector2(2, 4)
+texture = ExtResource("3_j0upe")
+region_enabled = true
+region_rect = Rect2(30.732487, 0, 18.404552, 14.486202)
+
 [node name="IndividualSpike" type="Sprite2D" parent="MovingSpike" unique_id=1759100068]
 use_parent_material = true
-position = Vector2(0, 28)
+position = Vector2(8, 28)
+scale = Vector2(2, 4)
+texture = ExtResource("3_j0upe")
+region_enabled = true
+region_rect = Rect2(30.732487, 0, 18.404552, 14.486202)
+
+[node name="IndividualSpike2" type="Sprite2D" parent="MovingSpike" unique_id=1631102252]
+use_parent_material = true
+position = Vector2(-8, 28)
 scale = Vector2(2, 4)
 texture = ExtResource("3_j0upe")
 region_enabled = true
