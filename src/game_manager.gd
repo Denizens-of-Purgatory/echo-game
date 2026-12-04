@@ -228,13 +228,13 @@ func win_level() -> void:
 	var portal: LevelPortal = null
 	for child in current_level.get_children():
 		if child is Area2D:
-			if Component.get_component(child, LevelPortal):
-				portal = Component.get_component(child, LevelPortal)
+			if Component.find_uninitialized_component(child, LevelPortal):
+				portal = Component.find_uninitialized_component(child, LevelPortal)
 	if not portal:
 		for child in current_level.entity.get_children():
 			if child is Area2D:
-				if Component.get_component(child, LevelPortal):
-					portal = Component.get_component(child, LevelPortal)
+				if Component.find_uninitialized_component(child, LevelPortal):
+					portal = Component.find_uninitialized_component(child, LevelPortal)
 	if not portal: return
 	hero.global_position = (portal.entity as Node2D).global_position
 

@@ -22,6 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="18_62ley"]
 
+[sub_resource type="Resource" id="Resource_43fuj"]
+script = ExtResource("16_pwflc")
+portrait = ExtResource("17_5ir2u")
+text = "But, was she really my friend?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
 [sub_resource type="Resource" id="Resource_gi0yw"]
 script = ExtResource("16_pwflc")
 speaker_name = "Player"
@@ -123,6 +129,7 @@ position = Vector2(32, -4152)
 [node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
 cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
 cutscene_hard_transition = true
+cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_43fuj")])
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
