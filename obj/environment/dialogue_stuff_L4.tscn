@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dxgcwhmtbo8mq"]
+
+[ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="1_h0n5o"]
+[ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="2_cp0w0"]
+[ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="3_mmd0q"]
+[ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="4_oopul"]
+
+[sub_resource type="Resource" id="Resource_gi0yw"]
+script = ExtResource("3_mmd0q")
+speaker_name = "Player"
+portrait = ExtResource("4_oopul")
+text = "The ground is…"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_hm7o3"]
+script = ExtResource("3_mmd0q")
+text = "RUN AS MUCH AS YOU WANT!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_gkldw"]
+script = ExtResource("3_mmd0q")
+text = "NO ONE ESCAPES PURGATORY!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43fuj"]
+
+[sub_resource type="Resource" id="Resource_q1lhj"]
+script = ExtResource("3_mmd0q")
+portrait = ExtResource("4_oopul")
+text = "[i]Huff, huff![/i] How…much…more?"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_8vt5a"]
+script = ExtResource("3_mmd0q")
+text = "STOP RUNNING!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_ue1g4"]
+script = ExtResource("3_mmd0q")
+portrait = ExtResource("4_oopul")
+text = "WHY SHOULD YOU GET OUT? "
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_r4a8a"]
+script = ExtResource("3_mmd0q")
+text = "WHEN THOSE BEFORE YOU COULD NOT!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_f6mf3"]
+script = ExtResource("3_mmd0q")
+text = "WHEN I COULD NOT!"
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_qaoqi"]
+script = ExtResource("3_mmd0q")
+text = "Do not worry about the ground."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_73cio"]
+script = ExtResource("3_mmd0q")
+text = "It requires..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_aaq4r"]
+script = ExtResource("3_mmd0q")
+text = "Nourishment."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_j5v0q"]
+script = ExtResource("3_mmd0q")
+text = "Run..."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_62ley"]
+script = ExtResource("3_mmd0q")
+text = "If you can."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[node name="DialogueStuff" type="CanvasLayer" unique_id=1001802149]
+
+[node name="DialogueBox" parent="." unique_id=605392501 instance=ExtResource("1_h0n5o")]
+
+[node name="DialogueTrigger1" type="Area2D" parent="." unique_id=1745830467]
+position = Vector2(595.99994, -852)
+rotation = -1.5726432
+scale = Vector2(1, 5.319992)
+collision_mask = 8
+script = ExtResource("2_cp0w0")
+lines = Array[ExtResource("3_mmd0q")]([SubResource("Resource_gi0yw"), SubResource("Resource_hm7o3"), SubResource("Resource_gkldw")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTrigger1" unique_id=1263301741]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger2" type="Area2D" parent="." unique_id=1676095068]
+position = Vector2(211.99998, -1807)
+rotation = -1.5727848
+scale = Vector2(1, 1.5999987)
+collision_mask = 8
+script = ExtResource("2_cp0w0")
+lines = Array[ExtResource("3_mmd0q")]([SubResource("Resource_q1lhj"), SubResource("Resource_8vt5a")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTrigger2" unique_id=846908769]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="DialogueTrigger3" type="Area2D" parent="." unique_id=1740520913]
+position = Vector2(149.99997, -3576.9998)
+rotation = -1.5738195
+collision_mask = 8
+script = ExtResource("2_cp0w0")
+lines = Array[ExtResource("3_mmd0q")]([SubResource("Resource_ue1g4"), SubResource("Resource_r4a8a"), SubResource("Resource_f6mf3")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTrigger3" unique_id=1653007757]
+position = Vector2(170, -126)
+scale = Vector2(1, 10.760002)
+shape = SubResource("RectangleShape2D_43fuj")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="StartDialogue" type="Area2D" parent="." unique_id=1939158705]
+script = ExtResource("2_cp0w0")
+lines = Array[ExtResource("3_mmd0q")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
+play_on_start = true
