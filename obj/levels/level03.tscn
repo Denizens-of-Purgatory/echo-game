@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="14_eulkt"]
 [ext_resource type="PackedScene" uid="uid://c2na243de5arh" path="res://dialogue_box/dialogue_box.tscn" id="15_x4a2p"]
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="16_ylfu5"]
+[ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="19_xxc55"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhhig"]
 load_path = "res://.godot/imported/Walls.png-47dea1c61f599cb67000e4afdbcf6833.ctex"
@@ -204,16 +205,6 @@ portrait = ExtResource("14_eulkt")
 text = "I just had to stand in a specific...spot."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
-[sub_resource type="Resource" id="Resource_a1i2d"]
-script = ExtResource("13_dpo86")
-text = "She sent you here, to be safe."
-metadata/_custom_type_script = "uid://b5jmmx24rix17"
-
-[sub_resource type="Resource" id="Resource_xxc55"]
-script = ExtResource("13_dpo86")
-text = "Stay."
-metadata/_custom_type_script = "uid://b5jmmx24rix17"
-
 [sub_resource type="Resource" id="Resource_e4uej"]
 script = ExtResource("13_dpo86")
 portrait = ExtResource("14_eulkt")
@@ -222,6 +213,7 @@ metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_c2lx2"]
 script = ExtResource("13_dpo86")
+portrait = ExtResource("19_xxc55")
 text = "Why the rush? Enjoy the world around you."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
@@ -235,16 +227,25 @@ metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_odhbt"]
 script = ExtResource("13_dpo86")
-text = "You should rest. You look tired..."
+portrait = ExtResource("19_xxc55")
+text = "You should rest. You look... tired."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_ajg2s"]
 script = ExtResource("13_dpo86")
-text = "Why are you trying to escape? This isn't a bad place."
+portrait = ExtResource("19_xxc55")
+text = "Here is safe."
+metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="Resource" id="Resource_tc1n2"]
+script = ExtResource("13_dpo86")
+portrait = ExtResource("19_xxc55")
+text = "Stay."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_1xdt5"]
 script = ExtResource("13_dpo86")
+portrait = ExtResource("14_eulkt")
 text = "EVERYTHING IS TRYING TO KILL ME!"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
@@ -559,7 +560,7 @@ position = Vector2(3911, -139)
 [node name="LevelPortal" parent="NextLevelPortal" index="2" unique_id=399445750]
 next_level_scene = ExtResource("13_ylfu5")
 cutscene = ExtResource("14_a1i2d")
-cutscene_lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_x4a2p"), SubResource("Resource_ylfu5"), SubResource("Resource_a1i2d"), SubResource("Resource_xxc55")])
+cutscene_lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_x4a2p"), SubResource("Resource_ylfu5")])
 
 [node name="Crawler3" parent="." unique_id=1310615204 instance=ExtResource("7_dpo86")]
 position = Vector2(2614, -104)
@@ -599,7 +600,7 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 position = Vector2(3523, 64)
 collision_mask = 8
 script = ExtResource("16_ylfu5")
-lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_ajg2s"), SubResource("Resource_1xdt5")])
+lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_ajg2s"), SubResource("Resource_tc1n2"), SubResource("Resource_1xdt5")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger3" unique_id=1894727428]
 position = Vector2(170, -126)
