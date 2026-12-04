@@ -19,7 +19,6 @@
 [ext_resource type="Script" uid="uid://bp2wj02ubbg05" path="res://dialogue_box/dialogue_trigger.gd" id="15_vmsqx"]
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_gi0yw"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_gi0yw"]
-[ext_resource type="PackedScene" uid="uid://27txqtn7lc70" path="res://obj/levels/main_menu.tscn" id="18_q1lhj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6w6x"]
 size = Vector2(733, 321)
@@ -633,11 +632,6 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 script = ExtResource("15_vmsqx")
 lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_ppgp8"), SubResource("Resource_vgd2u"), SubResource("Resource_seyuj")])
 play_on_start = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1668788609]
-layer = 100
-
-[node name="Control" parent="CanvasLayer" unique_id=911174123 instance=ExtResource("18_q1lhj")]
 
 [editable path="Ladder"]
 [editable path="NextLevelPortal"]

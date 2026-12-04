@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://crxuyhnsfgiyo"]
+
+[ext_resource type="Script" uid="uid://bh7ebb11clbve" path="res://main_menu.gd" id="1_4qqvx"]
+[ext_resource type="Texture2D" uid="uid://bhybgoaw1sjhm" path="res://assets/title_screen/title_screen.png" id="2_kn7a1"]
+
+[node name="MainMenu" type="Node2D" unique_id=98253177]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1133452011]
+layer = 100
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=911174123]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4qqvx")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1941873189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=1793288201]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("2_kn7a1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/Control" unique_id=715341871]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -15.5
+offset_right = 20.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
