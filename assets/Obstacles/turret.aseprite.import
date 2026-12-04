@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://cuvymnjjkmv3y"
+path="res://.godot/imported/turret.aseprite-5c8d1700b2656f8fe8c856eb936b9dd2.res"
+
+[deps]
+
+source_file="res://assets/Obstacles/turret.aseprite"
+dest_files=["res://.godot/imported/turret.aseprite-5c8d1700b2656f8fe8c856eb936b9dd2.res"]
+
+[params]
+
