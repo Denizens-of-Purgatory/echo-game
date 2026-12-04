@@ -6,13 +6,13 @@ extends Component
 @export var auto_flip: bool = true
 @export var anim_idle: StringName = "Idle"
 @export var anim_run: StringName = "Run"
-@export var anim_trans_run_idle: StringName = "RunToIdle"
+@export var anim_trans_run_idle: StringName = "DashEnd"
 @export var anim_jump_rise: StringName = "JumpRise"
 @export var anim_fall: StringName = "JumpMid"
 @export var anim_trans_fall_idle: StringName = "Land"
 @export var anim_dash_end: StringName = "DashEnd"
 @export var anim_dash_loop: StringName = "DashLoop"
-@export var anim_climb_idle: StringName = "ClimbIdle"
+# @export var anim_climb_idle: StringName = "ClimbIdle"
 @export var anim_climbing: StringName = "LadderClimb"
 @export var anim_melee: StringName = "InteractionPull"
 
@@ -79,10 +79,11 @@ func _process(_delta: float) -> void:
 		return
 	
 	if ladder_user and ladder_user.is_climbing():
+		play_anim(anim_climbing)
 		if absf(ladder_user._climb_dir) < 0.1:
-			play_anim(anim_climb_idle)
+			pause_anim()
 		else:
-			play_anim(anim_climbing)
+			resume_anim()
 		return
 	
 	# play ground movement animations
@@ -115,3 +116,9 @@ func play_anim(anim: StringName, lock: bool = false, interrupt: bool = false):
 		return
 	sprite.play(anim)
 	_anim_locked = lock
+
+func resume_anim() -> void:
+	sprite.play()
+
+func pause_anim() -> void:
+	sprite.pause()

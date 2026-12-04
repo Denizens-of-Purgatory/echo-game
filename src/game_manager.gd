@@ -4,7 +4,9 @@ extends Node
 signal on_paused()
 signal on_resumed()
 signal on_cutscene_fade()
+signal on_accept_pressed()
 
+@export var starting_level: PackedScene = null
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
 @export var hero: Hero = null
@@ -12,7 +14,9 @@ signal on_cutscene_fade()
 @export var cutscene_image: TextureRect = null
 @export var cutscene_fade_time: float = 1.0
 @export var default_foreground_palette: Palette = null
+@export var default_background_palette: Palette = null
 @export var _foreground_palette: Palette = null
+@export var _background_palette: Palette = null
 
 var elapsed_time: float = 0
 
@@ -29,6 +33,12 @@ var foreground_palette: Palette:
 	set(val):
 		_foreground_palette = val
 		apply_foreground_palette(val)
+
+var background_palette: Palette:
+	get: return _background_palette
+	set(val):
+		_background_palette = val
+		apply_background_palette(val)
 
 func _search_for_level() -> void:
 	for child in get_tree().root.get_children():
@@ -79,12 +89,18 @@ func _handle_cutscene_fade(delta: float) -> void:
 		_cutscene_fade_delta = 0
 		_cutscene_fading = 0
 		get_tree().paused = false
+	
+	if _cutscene_fading < 0:
+		if _cutscene_fade_delta <= 0.5:
+			if get_tree().paused:
+				get_tree().paused = false
+	
 	var fade := _cutscene_fade_delta * 2
 	var fade_a := clampf(fade, 0, 1)
 	music_player.audio_player.volume_linear = 1 - fade_a
 	cutscene_overlay.modulate.a = fade_a
 	cutscene_image.modulate.a = clampf(fade - 1, 0, 1)
-	
+
 func _ready() -> void:
 	if not hero: _search_for_hero()
 	if not camera: _search_for_camera()
@@ -100,13 +116,8 @@ func _ready() -> void:
 	print("Game manager ready")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _cutscene_fade_delta > 0:
-		if _cutscene_fade_delta >= 1:
-			if event.is_pressed() and event.is_action("ui_accept"):
-				fade_away_cutscene()
-				get_viewport().set_input_as_handled()
-		return
-		
+	if event.is_pressed() and event.is_action("ui_accept"):
+		on_accept_pressed.emit()
 	if event.is_pressed() and event.is_action("pause_game"):
 		if is_paused: resume()
 		else: 
@@ -147,6 +158,21 @@ func apply_foreground_palette(palette: Palette = foreground_palette) -> void:
 			swapper._entity = layer
 			swapper.gfx_root = layer
 			swapper.original_palette = Game.default_foreground_palette
+			layer.add_child(swapper)
+		swapper.current_palette = palette
+		if swapper.is_node_ready():
+			swapper.apply_palette()
+		else:
+			swapper.ready.connect(swapper.apply_palette, CONNECT_ONE_SHOT)
+			
+func apply_background_palette(palette: Palette = background_palette) -> void:
+	for layer in current_level.palette_gfx_background:
+		var swapper := Component.get_component(layer, PaletteSwapper) as PaletteSwapper
+		if not swapper:
+			swapper = PaletteSwapper.new()
+			swapper._entity = layer
+			swapper.gfx_root = layer
+			swapper.original_palette = Game.default_background_palette
 			layer.add_child(swapper)
 		swapper.current_palette = palette
 		if swapper.is_node_ready():

@@ -51,26 +51,31 @@ static func start_level(level: Level) -> void:
 	
 	# start the next level
 	Game.hero.global_position = level.spawn_point.global_position
-	Game.apply_foreground_palette()
+	if level.foreground_palette: Game.foreground_palette = level.foreground_palette
+	if level.background_palette: Game.background_palette = level.background_palette
 	level.on_start.emit()
 	
+	print("Starting level: %s" % [level.level_title])
+	
+	# reset input and teleport camera to hero
 	var input_controller: InputController = Component.get_component(Game.hero, InputController)
 	if input_controller:
 		input_controller.reset_input()
-	
 	if Game.camera:
 		var follow: CameraFollow = Component.get_component(Game.camera, CameraFollow)
 		if follow:
 			follow.teleport_to_target()
 		
-	print("Starting level: %s" % [level.level_title])
 
 signal on_start()
 signal on_end()
 
 @export var level_title: String = "Default Level Name"
 @export var spawn_point: Node2D = null
+@export var foreground_palette: Palette = null
+@export var background_palette: Palette = null
 @export var palette_gfx_foreground: Array[CanvasItem] = []
+@export var palette_gfx_background: Array[CanvasItem] = []
 
 var elapsed_time: float = 0
 

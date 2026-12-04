@@ -23,9 +23,13 @@ func _on_cutscene_shown() -> void:
 	if box and not cutscene_lines.is_empty():
 		box.start(cutscene_lines.map(func(l): return {"portrait": l.portrait, "text": l.text}))
 		await box.dialogue_finished
-	_goto_next_level()
+	else:
+		await Game.on_accept_pressed
 	Game.fade_away_cutscene()
+	_goto_next_level()
 
 func _goto_next_level() -> void:
-	var level := Level.load_level(next_level_scene)
+	var level_scene = next_level_scene
+	if not level_scene: level_scene = Game.starting_level
+	var level := Level.load_level(level_scene)
 	Level.start_level(level)
