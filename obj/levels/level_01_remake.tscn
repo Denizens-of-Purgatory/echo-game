@@ -20,7 +20,6 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_gi0yw"]
 [ext_resource type="Texture2D" uid="uid://djkav42fv4osm" path="res://assets/cut_scenes/memory_background_1.png" id="16_vgd2u"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_gi0yw"]
-[ext_resource type="PackedScene" uid="uid://27txqtn7lc70" path="res://obj/levels/main_menu.tscn" id="18_q1lhj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6w6x"]
 size = Vector2(733, 321)
@@ -436,7 +435,7 @@ position = Vector2(961, 242)
 position = Vector2(1007, 242)
 
 [node name="spikes7" parent="Terrain/Hazards" unique_id=220084662 instance=ExtResource("5_5yem7")]
-position = Vector2(1028, 240)
+position = Vector2(1028, 242)
 
 [node name="MovingSpike" parent="Terrain/Hazards" unique_id=1367459856 instance=ExtResource("3_alc5w")]
 position = Vector2(1628, -138)
@@ -478,10 +477,7 @@ position = Vector2(506, 241)
 position = Vector2(553, 241)
 
 [node name="spikes18" parent="Terrain/Hazards" unique_id=1925703371 instance=ExtResource("5_5yem7")]
-position = Vector2(600, 240)
-
-[node name="spikes19" parent="Terrain/Hazards" unique_id=1513719096 instance=ExtResource("5_5yem7")]
-position = Vector2(628, 240)
+position = Vector2(601, 241)
 
 [node name="IndividualSpike3" type="Sprite2D" parent="Terrain/Hazards" unique_id=940703678]
 position = Vector2(927, -115)
@@ -564,6 +560,9 @@ position = Vector2(1410, 339)
 [node name="spikes24" parent="Terrain/Hazards" unique_id=1841821113 instance=ExtResource("5_5yem7")]
 position = Vector2(1448, 338)
 
+[node name="Spikes" parent="Terrain/Hazards" unique_id=831543290 instance=ExtResource("5_5yem7")]
+position = Vector2(623, 241)
+
 [node name="FallingPlatform" parent="Terrain" unique_id=892517272 instance=ExtResource("6_sp48m")]
 position = Vector2(894, 166)
 rotation = -0.0019898568
@@ -635,11 +634,6 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 script = ExtResource("15_vmsqx")
 lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_ppgp8"), SubResource("Resource_vgd2u"), SubResource("Resource_seyuj")])
 play_on_start = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1668788609]
-layer = 100
-
-[node name="Control" parent="CanvasLayer" unique_id=911174123 instance=ExtResource("18_q1lhj")]
 
 [editable path="Ladder"]
 [editable path="NextLevelPortal"]

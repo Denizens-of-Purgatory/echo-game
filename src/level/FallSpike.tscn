@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cn3a6o2142wor" path="res://src/level/fall_spike.gd" id="1_8dva6"]
 [ext_resource type="Script" uid="uid://bdhislghpkh3c" path="res://src/component/damage/contact_damage.gd" id="2_cxfb8"]
-[ext_resource type="Texture2D" uid="uid://dhrau7nmxp2vj" path="res://assets/Obstacles/Spikes/Individual Spike.png" id="2_j0upe"]
+[ext_resource type="Texture2D" uid="uid://d351njv1dk4vo" path="res://assets/Obstacles/Spikes/Spike_tiles.png" id="3_j0upe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ib2y"]
 size = Vector2(130.5, 456)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k8ckf"]
-size = Vector2(32, 56)
+size = Vector2(39.5, 66)
 
 [node name="FallSpike" type="Node2D" unique_id=1624905487]
 script = ExtResource("1_8dva6")
@@ -33,10 +33,11 @@ _entity = NodePath("..")
 metadata/_custom_type_script = "uid://bdhislghpkh3c"
 
 [node name="IndividualSpike" type="Sprite2D" parent="MovingSpike" unique_id=1759100068]
-position = Vector2(21.000002, -25)
-rotation = 3.1415925
-scale = Vector2(2.0588236, 6.4320984)
-texture = ExtResource("2_j0upe")
+position = Vector2(19.000002, -21)
+scale = Vector2(2.4277484, 5.069696)
+texture = ExtResource("3_j0upe")
+region_enabled = true
+region_rect = Rect2(30.732487, 0, 18.404552, 14.486202)
 
 [node name="Hitbox" type="Area2D" parent="MovingSpike" unique_id=511262963]
 unique_name_in_owner = true
@@ -44,7 +45,7 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingSpike/Hitbox" unique_id=1448967319]
-position = Vector2(20, -29)
+position = Vector2(19.25, -24)
 shape = SubResource("RectangleShape2D_k8ckf")
 
 [node name="GroundRay" type="RayCast2D" parent="." unique_id=1876320936]

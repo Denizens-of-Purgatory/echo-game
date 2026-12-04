@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dk78etxfuc3oe" path="res://obj/environment/next_level_portal.tscn" id="2_brbom"]
 [ext_resource type="Resource" uid="uid://bqajkw2j5v72p" path="res://obj/palettes/fg_bright.tres" id="2_pwflc"]
 [ext_resource type="Resource" uid="uid://bnydqm3uf0m51" path="res://obj/palettes/bg_bright.tres" id="3_5ir2u"]
-[ext_resource type="Texture2D" uid="uid://clcrflkfe5jwh" path="res://assets/cut_scenes/memory_background_5.png" id="4_62ley"]
 [ext_resource type="PackedScene" uid="uid://0kumfvklghhg" path="res://obj/actors/hero.tscn" id="4_brbom"]
 [ext_resource type="TileSet" uid="uid://ca14ngvxccm24" path="res://tileset_2.tres" id="4_j5v0q"]
 [ext_resource type="Script" uid="uid://dnfeubtjjv8w0" path="res://src/component/environment/level.gd" id="5_4qcmg"]
@@ -13,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cmki0aa0h4pu2" path="res://obj/actors/turret.tscn" id="7_5gfpu"]
 [ext_resource type="PackedScene" uid="uid://bopgqfppcaj0o" path="res://obj/actors/crawler.tscn" id="7_6tf60"]
 [ext_resource type="PackedScene" uid="uid://nc5itv5qqxrs" path="res://src/level/FallSpike.tscn" id="7_n1co1"]
+[ext_resource type="Texture2D" uid="uid://pds6ckqk05mr" path="res://assets/Obstacles/Spikes/4 Conjoined Spikes.png" id="8_h5i66"]
 [ext_resource type="Texture2D" uid="uid://bjq6xohbmbg8" path="res://assets/gfx/background/cave-bg-1.png" id="9_5gfpu"]
 [ext_resource type="Texture2D" uid="uid://dpvwglxqhtw8n" path="res://assets/gfx/background/cave-bg-2.png" id="10_jpuau"]
 [ext_resource type="Texture2D" uid="uid://cxdlatgw5xqjm" path="res://assets/gfx/background/cave-bg-3.png" id="11_0si1q"]
@@ -21,12 +21,6 @@
 [ext_resource type="Script" uid="uid://b5jmmx24rix17" path="res://dialogue_box/dialogue_line.gd" id="16_pwflc"]
 [ext_resource type="Texture2D" uid="uid://nefgcu3kogxh" path="res://dialogue_box/profile1.png" id="17_5ir2u"]
 [ext_resource type="Texture2D" uid="uid://l3rxs6evjwr8" path="res://dialogue_box/blue_particlesf.png" id="18_62ley"]
-
-[sub_resource type="Resource" id="Resource_43fuj"]
-script = ExtResource("16_pwflc")
-portrait = ExtResource("17_5ir2u")
-text = "But, was she really my friend?"
-metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_gi0yw"]
 script = ExtResource("16_pwflc")
@@ -124,12 +118,7 @@ _entity = NodePath("..")
 metadata/_custom_type_script = "uid://dnfeubtjjv8w0"
 
 [node name="NextLevelPortal" parent="Level" unique_id=1976154138 instance=ExtResource("2_brbom")]
-position = Vector2(32, -4152)
-
-[node name="LevelPortal" parent="Level/NextLevelPortal" index="2" unique_id=399445750]
-cutscenes = Array[Texture2D]([ExtResource("4_62ley"), ExtResource("6_43fuj")])
-cutscene_hard_transition = true
-cutscene_lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_43fuj")])
+position = Vector2(258, -2361)
 
 [node name="Terrain" type="Node2D" parent="." unique_id=755884943]
 
@@ -332,14 +321,30 @@ position = Vector2(570, -1480)
 [node name="Crawler7" parent="Terrain" unique_id=1297361524 instance=ExtResource("7_6tf60")]
 position = Vector2(518, -1853)
 
+[node name="4ConjoinedSpikes" type="Sprite2D" parent="Terrain" unique_id=960538083]
+position = Vector2(-8, -2670)
+texture = ExtResource("8_h5i66")
+
+[node name="MovingSpike3" parent="Terrain" unique_id=1568237752 instance=ExtResource("7_n1co1")]
+position = Vector2(6, -649)
+
+[node name="FallingPlatform39" parent="Terrain" unique_id=2117622948 instance=ExtResource("5_brbom")]
+position = Vector2(197, -2083)
+
+[node name="FallingPlatform40" parent="Terrain" unique_id=1505596731 instance=ExtResource("5_brbom")]
+position = Vector2(93, -2215)
+
+[node name="FallingPlatform41" parent="Terrain" unique_id=341757533 instance=ExtResource("5_brbom")]
+position = Vector2(-500, -1878)
+
+[node name="FallingPlatform42" parent="Terrain" unique_id=1339523737 instance=ExtResource("5_brbom")]
+position = Vector2(-500, -1878)
+
 [node name="Camera" type="Camera2D" parent="." unique_id=1127553788]
 
 [node name="Hero" parent="." unique_id=1140576921 instance=ExtResource("4_brbom")]
 texture_filter = 0
 position = Vector2(-64, 88)
-
-[node name="MovingSpike" parent="." unique_id=1568237752 instance=ExtResource("7_n1co1")]
-position = Vector2(6, -649)
 
 [node name="Background" type="Node2D" parent="." unique_id=777820152]
 z_index = -100
@@ -375,15 +380,6 @@ repeat_times = 9
 use_parent_material = true
 position = Vector2(-1, 1)
 texture = ExtResource("11_0si1q")
-
-[node name="FallingPlatform" parent="." unique_id=2117622948 instance=ExtResource("5_brbom")]
-position = Vector2(197, -2083)
-
-[node name="FallingPlatform2" parent="." unique_id=1505596731 instance=ExtResource("5_brbom")]
-position = Vector2(93, -2215)
-
-[node name="FallingPlatform3" parent="." unique_id=341757533 instance=ExtResource("5_brbom")]
-position = Vector2(-500, -1878)
 
 [node name="DialogueStuff" type="CanvasLayer" parent="." unique_id=1001802149]
 
@@ -434,5 +430,3 @@ debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_qaoqi"), SubResource("Resource_73cio"), SubResource("Resource_aaq4r"), SubResource("Resource_j5v0q"), SubResource("Resource_62ley")])
 play_on_start = true
-
-[editable path="Level/NextLevelPortal"]
