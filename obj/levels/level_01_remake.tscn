@@ -136,7 +136,8 @@ portrait = ExtResource("17_gi0yw")
 text = "It's pretty here."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpvrv"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykeph"]
+size = Vector2(36, 20)
 
 [sub_resource type="Resource" id="Resource_q1lhj"]
 script = ExtResource("16_gi0yw")
@@ -144,11 +145,16 @@ portrait = ExtResource("17_gi0yw")
 text = "Oookkk, that's not good."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryddg"]
+size = Vector2(80, 1.4869881)
+
 [sub_resource type="Resource" id="Resource_ue1g4"]
 script = ExtResource("16_gi0yw")
 portrait = ExtResource("17_gi0yw")
 text = "This looks just like the caves by the forest!"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpvrv"]
 
 [sub_resource type="Resource" id="Resource_ppgp8"]
 script = ExtResource("16_gi0yw")
@@ -601,9 +607,9 @@ script = ExtResource("15_vmsqx")
 lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_gi0yw")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=2039790512]
-position = Vector2(170, -126)
+position = Vector2(162, -126)
 scale = Vector2(1, 10.760002)
-shape = SubResource("RectangleShape2D_vpvrv")
+shape = SubResource("RectangleShape2D_ykeph")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=436993953]
@@ -613,9 +619,9 @@ script = ExtResource("15_vmsqx")
 lines = Array[ExtResource("16_gi0yw")]([SubResource("Resource_q1lhj")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger2" unique_id=1497855555]
-position = Vector2(170, -126)
+position = Vector2(176, -21)
 scale = Vector2(1, 10.760002)
-shape = SubResource("RectangleShape2D_vpvrv")
+shape = SubResource("RectangleShape2D_ryddg")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger3" type="Area2D" parent="DialogueStuff" unique_id=114014058]

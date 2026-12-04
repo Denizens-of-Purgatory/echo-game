@@ -58,7 +58,8 @@ portrait = ExtResource("17_w1up3")
 text = "WHO ARE YOU?!"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7f8q"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4avf"]
+size = Vector2(32, 1.486989)
 
 [sub_resource type="Resource" id="Resource_q1lhj"]
 script = ExtResource("16_6qm26")
@@ -71,6 +72,8 @@ script = ExtResource("16_6qm26")
 portrait = ExtResource("19_6qm26")
 text = "..."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7f8q"]
 
 [node name="Level02" type="Node2D" unique_id=1407107177]
 
@@ -285,9 +288,9 @@ script = ExtResource("15_tgg22")
 lines = Array[ExtResource("16_6qm26")]([SubResource("Resource_y4scn"), SubResource("Resource_t4avf"), SubResource("Resource_fvunn")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=2098633836]
-position = Vector2(170, -126)
+position = Vector2(239, -65)
 scale = Vector2(1, 10.760002)
-shape = SubResource("RectangleShape2D_t7f8q")
+shape = SubResource("RectangleShape2D_t4avf")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=1128708365]

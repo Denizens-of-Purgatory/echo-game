@@ -220,7 +220,8 @@ portrait = ExtResource("19_xxc55")
 text = "Why the rush? Enjoy the world around you."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tc1n2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0mkp"]
+size = Vector2(20, 4.174757)
 
 [sub_resource type="Resource" id="Resource_60hb2"]
 script = ExtResource("13_dpo86")
@@ -233,6 +234,9 @@ script = ExtResource("13_dpo86")
 portrait = ExtResource("19_xxc55")
 text = "You should rest. You look... tired."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_67672"]
+size = Vector2(104, 1.3685238)
 
 [sub_resource type="Resource" id="Resource_ajg2s"]
 script = ExtResource("13_dpo86")
@@ -251,6 +255,8 @@ script = ExtResource("13_dpo86")
 portrait = ExtResource("14_eulkt")
 text = "EVERYTHING IS TRYING TO KILL ME!"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tc1n2"]
 
 [node name="Level03" type="Node2D" unique_id=1407107177]
 
@@ -590,9 +596,9 @@ script = ExtResource("16_ylfu5")
 lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_e4uej"), SubResource("Resource_c2lx2")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=518135704]
-position = Vector2(109, -268)
+position = Vector2(145, -73.399994)
 scale = Vector2(1, 24.720001)
-shape = SubResource("RectangleShape2D_tc1n2")
+shape = SubResource("RectangleShape2D_m0mkp")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=2128820637]
@@ -602,9 +608,15 @@ script = ExtResource("16_ylfu5")
 lines = Array[ExtResource("13_dpo86")]([SubResource("Resource_60hb2"), SubResource("Resource_odhbt")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger2" unique_id=314417388]
-position = Vector2(170, -126)
+position = Vector2(369, 247.00003)
 scale = Vector2(1, 40.92)
-shape = SubResource("RectangleShape2D_tc1n2")
+shape = SubResource("RectangleShape2D_67672")
+debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger2" unique_id=1282826433]
+position = Vector2(573, -181)
+scale = Vector2(1, 40.92)
+shape = SubResource("RectangleShape2D_67672")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger3" type="Area2D" parent="DialogueStuff" unique_id=527436225]
