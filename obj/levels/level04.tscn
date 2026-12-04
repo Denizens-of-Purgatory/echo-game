@@ -80,7 +80,8 @@ portrait = ExtResource("18_62ley")
 text = "NO ONE ESCAPES"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_43fuj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aaq4r"]
+size = Vector2(8.000038, 1.1176487)
 
 [sub_resource type="Resource" id="Resource_q1lhj"]
 script = ExtResource("16_pwflc")
@@ -93,6 +94,8 @@ script = ExtResource("16_pwflc")
 portrait = ExtResource("18_62ley")
 text = "STOP RUNNING"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43fuj"]
 
 [sub_resource type="Resource" id="Resource_ue1g4"]
 script = ExtResource("16_pwflc")
@@ -111,6 +114,9 @@ script = ExtResource("16_pwflc")
 portrait = ExtResource("18_62ley")
 text = "WHEN I COULD NOT"
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4ugm"]
+size = Vector2(10.290039, 3.3085823)
 
 [sub_resource type="Resource" id="Resource_qaoqi"]
 script = ExtResource("16_pwflc")
@@ -435,9 +441,9 @@ script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_gi0yw"), SubResource("Resource_hm7o3"), SubResource("Resource_gkldw")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger1" unique_id=1263301741]
-position = Vector2(170, -126)
-scale = Vector2(1, 10.760002)
-shape = SubResource("RectangleShape2D_43fuj")
+position = Vector2(161.46967, -149.56775)
+scale = Vector2(1, 10.759995)
+shape = SubResource("RectangleShape2D_aaq4r")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="DialogueTrigger2" type="Area2D" parent="DialogueStuff" unique_id=1676095068]
@@ -462,9 +468,9 @@ script = ExtResource("15_62ley")
 lines = Array[ExtResource("16_pwflc")]([SubResource("Resource_ue1g4"), SubResource("Resource_r4a8a"), SubResource("Resource_f6mf3")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueStuff/DialogueTrigger3" unique_id=1653007757]
-position = Vector2(170, -126)
-scale = Vector2(1, 10.760002)
-shape = SubResource("RectangleShape2D_43fuj")
+position = Vector2(-8.425304, -190.0263)
+scale = Vector2(1.0000002, 10.760004)
+shape = SubResource("RectangleShape2D_l4ugm")
 debug_color = Color(0.63710696, 0.52671057, 1.1551381e-06, 0.41960785)
 
 [node name="StartDialogue" type="Area2D" parent="DialogueStuff" unique_id=1939158705]
