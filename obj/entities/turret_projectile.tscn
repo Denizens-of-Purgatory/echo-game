@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://842dtvcq7yaj" path="res://src/component/movement/movement_vector.gd" id="1_oghek"]
 [ext_resource type="Script" uid="uid://bdhislghpkh3c" path="res://src/component/damage/contact_damage.gd" id="2_fkk10"]
 [ext_resource type="Script" uid="uid://cnin4anp1s1h2" path="res://src/component/projectile.gd" id="3_2ghvv"]
-[ext_resource type="Texture2D" uid="uid://cbsb3jkb21l5u" path="res://assets/projectiles/enemy-projectile.png" id="4_oghek"]
+[ext_resource type="Texture2D" uid="uid://ct5e5yfljql4w" path="res://assets/projectiles/projectile_combined.png" id="4_oghek"]
+[ext_resource type="Script" uid="uid://cifalag1ucglb" path="res://src/component/frame_swapper.gd" id="5_fkk10"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8sws2"]
 radius = 8.0
@@ -30,6 +31,14 @@ speed = 250.0
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://cnin4anp1s1h2"
 
+[node name="FrameSwapper" type="Node" parent="." unique_id=1337658731 node_paths=PackedStringArray("sprite", "_entity")]
+script = ExtResource("5_fkk10")
+sprite = NodePath("../Sprite2D")
+frame_numbers = Array[int]([0, 1])
+frame_rate = 24
+_entity = NodePath("..")
+metadata/_custom_type_script = "uid://cifalag1ucglb"
+
 [node name="SightRaycast" type="RayCast2D" parent="." unique_id=555165181]
 enabled = false
 
@@ -43,3 +52,4 @@ debug_color = Color(0.963381, 0, 0.504177, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2087438932]
 texture = ExtResource("4_oghek")
+hframes = 2
