@@ -87,6 +87,8 @@ metadata/_custom_type_script = "uid://b5jmmx24rix17"
 
 [sub_resource type="Resource" id="Resource_62ley"]
 script = ExtResource("16_pwflc")
+speaker_name = "test"
+portrait = ExtResource("17_5ir2u")
 text = "If you can."
 metadata/_custom_type_script = "uid://b5jmmx24rix17"
 

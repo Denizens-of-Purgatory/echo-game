@@ -17,7 +17,9 @@ hero = NodePath("Hero")
 cutscene_overlay = NodePath("CanvasLayer/Control2")
 cutscene_image = NodePath("CanvasLayer/Control2/TextureRect")
 default_foreground_palette = ExtResource("2_gervb")
+default_background_palette = ExtResource("2_gervb")
 _foreground_palette = ExtResource("2_gervb")
+_background_palette = ExtResource("2_gervb")
 metadata/_custom_type_script = "uid://dtyndql3krjbq"
 
 [node name="MusicPlayer" type="Node" parent="." unique_id=1199775485 node_paths=PackedStringArray("audio_player")]
