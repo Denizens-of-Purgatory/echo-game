@@ -13,6 +13,8 @@
 radius = 8.0
 
 [node name="Turret" type="RigidBody2D" unique_id=721404364]
+lock_rotation = true
+freeze = true
 script = ExtResource("1_vlj3n")
 title = "Turret Enemy"
 metadata/_custom_type_script = "uid://dotxd3ydru4qa"
