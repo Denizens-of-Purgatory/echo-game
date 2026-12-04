@@ -26,6 +26,7 @@ metadata/_custom_type_script = "uid://bdhislghpkh3c"
 [node name="Projectile" type="Node" parent="." unique_id=1146140977 node_paths=PackedStringArray("collision_area", "_entity")]
 script = ExtResource("3_2ghvv")
 collision_area = NodePath("../Collision")
+speed = 250.0
 _entity = NodePath("..")
 metadata/_custom_type_script = "uid://cnin4anp1s1h2"
 

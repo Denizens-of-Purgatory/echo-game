@@ -97,6 +97,7 @@ metadata/_custom_type_script = "uid://7kmhc7hktvem"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=719692808]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_rf1dv")
+autoplay = "default"
 frame_progress = 0.52876586
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {}
