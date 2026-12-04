@@ -29,5 +29,7 @@ func _on_cutscene_shown() -> void:
 	_goto_next_level()
 
 func _goto_next_level() -> void:
-	var level := Level.load_level(next_level_scene)
+	var level_scene = next_level_scene
+	if not level_scene: level_scene = Game.starting_level
+	var level := Level.load_level(level_scene)
 	Level.start_level(level)

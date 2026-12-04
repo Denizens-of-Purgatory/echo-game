@@ -6,6 +6,7 @@ signal on_resumed()
 signal on_cutscene_fade()
 signal on_accept_pressed()
 
+@export var starting_level: PackedScene = null
 @export var music_player: MusicPlayer = null
 @export var camera: Camera2D = null
 @export var hero: Hero = null

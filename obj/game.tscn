@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://biq60ms5kjcl1"]
 
 [ext_resource type="Script" uid="uid://dtyndql3krjbq" path="res://src/game_manager.gd" id="1_y5a5f"]
+[ext_resource type="PackedScene" uid="uid://drviea7pl2hcg" path="res://obj/levels/level_01_remake.tscn" id="2_2yhgu"]
 [ext_resource type="PackedScene" uid="uid://bxca1stph2q1h" path="res://obj/camera.tscn" id="2_6d1hs"]
 [ext_resource type="Script" uid="uid://b45ibow466kxg" path="res://src/music_player.gd" id="2_f3wxv"]
 [ext_resource type="Resource" uid="uid://dl8tqnh0l1dv7" path="res://obj/palettes/fg_gloomy.tres" id="2_wgbop"]
@@ -12,6 +13,7 @@
 [node name="GameManager" type="Node" unique_id=573870356 node_paths=PackedStringArray("music_player", "camera", "hero", "cutscene_overlay", "cutscene_image")]
 process_mode = 3
 script = ExtResource("1_y5a5f")
+starting_level = ExtResource("2_2yhgu")
 music_player = NodePath("MusicPlayer")
 camera = NodePath("Camera")
 hero = NodePath("Hero")
